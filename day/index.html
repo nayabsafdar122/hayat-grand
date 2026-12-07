@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 Hours at Hayat Grand</title>
+<meta name="description" content="A day at Hayat Grand, the Islamabad guest house that never closes. Scroll from midnight to midnight.">
+<style>
+/* VOICE: warm, wakeful, a little poetic: the guest house that never sleeps
+   IDEA: one full day in Islamabad, midnight to midnight, driven by the scroll
+   PICTURE: a live sky over the Islamabad skyline (Faisal Mosque, Margalla Hills) with a gold clock that turns as you read
+   COLOUR and TYPE: the sky itself sets the colour, gold #D8B46A for time, glass cards for text; Cinzel, Cormorant Garamond, Montserrat
+   LAYOUT: fixed sky + skyline behind; content chapters on the left, fixed clock on the right (top corner on phones) */
+@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(../assets/fonts/cinzel-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Cinzel;font-weight:600;font-display:swap;src:url(../assets/fonts/cinzel-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:italic;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:300;font-display:swap;src:url(../assets/fonts/montserrat-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(../assets/fonts/montserrat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(../assets/fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+:root{--gold:#D8B46A;--gold2:#F1DDA6;--ink:#F7F2E8;--glass:rgba(10,12,24,.42);--line:rgba(241,221,166,.28);--ease:cubic-bezier(.19,1,.22,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{overflow-x:clip}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:#070B1A;color:var(--ink);font:300 16px/1.75 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:.04em}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid var(--gold);background:rgba(10,12,24,.35);color:var(--gold2);font:500 11.5px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .6s var(--ease),color .6s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:#0B0E1C}
+.btn.solid{background:var(--gold);color:#0B0E1C}.btn.solid:hover{background:var(--gold2)}
+:focus-visible{outline:1px solid var(--gold2);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- SKY (fixed backdrop) -->
+<style>
+#sky{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,var(--s1,#070B1A),var(--s2,#152048))}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+#orb{position:absolute;width:clamp(70px,8vw,120px);aspect-ratio:1;border-radius:50%;left:0;top:0;will-change:transform}
+#orb.sun{background:radial-gradient(circle at 40% 40%,#FFF6D8,#FFD27A 45%,#F5A64A 75%);box-shadow:0 0 80px 30px rgba(255,200,110,.45),0 0 200px 80px rgba(255,170,90,.2)}
+#orb.moon{background:radial-gradient(circle at 35% 35%,#FDFBF4,#E4E1D6 55%,#BDB9AB);box-shadow:0 0 60px 14px rgba(220,225,255,.25),inset -14px -10px 0 rgba(0,0,0,.08)}
+#city{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto}
+#glowH{position:absolute;left:0;right:0;bottom:0;height:45%;background:radial-gradient(ellipse at 50% 100%,var(--hz,rgba(255,170,100,0)),transparent 70%);pointer-events:none}
+</style>
+<div id="sky" aria-hidden="true">
+  <canvas id="stars"></canvas>
+  <div id="orb" class="moon"></div>
+  <div id="glowH"></div>
+  <svg id="city" viewBox="0 0 1600 330" preserveAspectRatio="xMidYMax slice">
+    <path id="hills" d="M0 170 C120 120 220 140 320 105 C420 72 520 120 640 92 C760 64 860 110 980 80 C1100 52 1220 100 1340 76 C1450 56 1530 90 1600 84 V330 H0Z"/>
+    <g id="skyline">
+      <path d="M0 330V250h60v-30h40v30h30v-50h50v50h40v-20h60v20h30v80z"/>
+      <!-- Faisal Mosque: tent-shaped prayer hall and four minarets -->
+      <path d="M560 330V262L700 196L840 262V330Z"/>
+      <rect x="540" y="150" width="9" height="180"/><path d="M538 152l6.5-34 6.5 34z"/>
+      <rect x="851" y="150" width="9" height="180"/><path d="M849 152l6.5-34 6.5 34z"/>
+      <rect x="600" y="170" width="7" height="160"/><path d="M598.5 172l5-26 5 26z"/>
+      <rect x="793" y="170" width="7" height="160"/><path d="M791.5 172l5-26 5 26z"/>
+      <path d="M880 330V240h70v-40h50v40h40v-60h70v60h30v-25h60v25h50v90zM1300 330V255h80v-35h60v35h60v-20h100v95z"/>
+    </g>
+    <g id="wins"></g>
+  </svg>
+</div>
+
+<!-- HEADER -->
+<style>
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:22px max(4vw,18px)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{width:38px}.logo b{display:block;font:500 15px/1 Cinzel,serif;letter-spacing:.24em}.logo small{display:block;font-size:8px;letter-spacing:.44em;color:var(--gold);margin-top:6px}
+header .btn{min-height:44px;padding:0 22px}
+@media(max-width:700px){header .btn{display:none}}
+</style>
+<header><a class="logo" href="#top" aria-label="Hayat Grand"><img src="../assets/img/crest.png" alt=""><span><b>HAYAT GRAND</b><small>OPEN 24 HOURS</small></span></a><a class="btn" href="#book">Book tonight</a></header>
+
+<!-- CLOCK (fixed) -->
+<style>
+#clock{position:fixed;z-index:10;right:max(4vw,20px);top:50%;transform:translateY(-50%);width:min(36vw,470px);display:grid;justify-items:center;gap:18px;pointer-events:none}
+#clock svg{width:100%;height:auto;filter:drop-shadow(0 20px 50px rgba(0,0,0,.35))}
+#clock .dig{font:500 clamp(46px,5vw,76px)/1 Cinzel,serif;letter-spacing:.06em;color:var(--gold2);text-shadow:0 2px 30px rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+#clock .ph{font:italic 400 clamp(20px,1.8vw,26px) "Cormorant Garamond",serif;color:var(--ink);text-shadow:0 2px 16px rgba(0,0,0,.4)}
+@media(max-width:900px){#clock{top:14px;right:14px;transform:none;width:auto;display:flex;align-items:center;gap:10px;background:rgba(10,12,24,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px}#clock svg{width:44px;filter:none}#clock .dig{font-size:20px}#clock .ph{display:none}}
+</style>
+<div id="clock" aria-hidden="true">
+  <svg viewBox="0 0 400 400">
+    <defs><radialGradient id="face" cx="50%" cy="45%"><stop offset="0" stop-color="#14183A" stop-opacity=".55"/><stop offset="1" stop-color="#05070F" stop-opacity=".75"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E9B9"/><stop offset=".5" stop-color="#D8B46A"/><stop offset="1" stop-color="#A87C34"/></linearGradient></defs>
+    <circle cx="200" cy="200" r="192" fill="url(#face)" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="200" cy="200" r="178" fill="none" stroke="#D8B46A" stroke-opacity=".35"/>
+    <g id="ticks"></g>
+    <g id="nums" font-family="Cinzel,serif" font-size="22" fill="#F1DDA6" text-anchor="middle"></g>
+    <image href="../assets/img/crest.png" x="170" y="108" width="60" height="60" opacity=".8"/>
+    <line id="hh" x1="200" y1="200" x2="200" y2="106" stroke="#E2C27C" stroke-width="8" stroke-linecap="round"/>
+    <line id="mh" x1="200" y1="200" x2="200" y2="58" stroke="#F1DDA6" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="200" cy="200" r="9" fill="url(#gold)"/>
+  </svg>
+  <div class="dig" id="dig">00:00</div>
+  <div class="ph" id="phase">Midnight in Islamabad</div>
+</div>
+
+<!-- CHAPTERS -->
+<style>
+main{position:relative;z-index:5}
+.ch{min-height:100svh;display:flex;align-items:center;padding:120px max(4vw,20px) 120px max(6vw,20px)}
+.ch .in{width:min(560px,52vw)}
+.time{display:flex;align-items:center;gap:16px;font:500 13px Montserrat,sans-serif;letter-spacing:.3em;color:var(--gold2);text-transform:uppercase;margin-bottom:18px}
+.time b{font:500 28px Cinzel,serif;letter-spacing:.06em}
+.time::after{content:"";flex:1;max-width:80px;height:1px;background:var(--gold)}
+.card{background:var(--glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);padding:clamp(26px,3.4vw,44px);border-radius:4px;box-shadow:0 30px 70px -40px rgba(0,0,0,.6)}
+.card h2{font-size:clamp(30px,3.4vw,48px);margin-bottom:16px}
+.card p{color:#E9E4DA}
+.card p+p{margin-top:12px}
+.card figure{margin:-1px -1px 24px;overflow:hidden;border-radius:2px;aspect-ratio:16/9}
+.card figure img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.ch{padding:120px 18px 90px}.ch .in{width:100%}}
+/* hero */
+#top .in{width:min(720px,60vw)}
+#top h1{font-size:clamp(48px,6.4vw,104px);line-height:.98;margin:18px 0 22px;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+#top h1 em{font:italic 400 1.04em "Cormorant Garamond",serif;color:var(--gold2);letter-spacing:0}
+#top p.lead{font:400 clamp(20px,2vw,27px)/1.45 "Cormorant Garamond",serif;max-width:30ch;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+#top .cue{display:flex;align-items:center;gap:14px;margin-top:40px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
+#top .cue i{display:block;width:1px;height:50px;background:linear-gradient(var(--gold),transparent);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}to{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:900px){#top .in{width:100%}}
+/* rooms chapter */
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.rm{position:relative;border:0;padding:0;background:#000;overflow:hidden;aspect-ratio:4/3.4;cursor:pointer;text-align:left;border-radius:3px}
+.rm:first-child{grid-column:1/-1;aspect-ratio:16/8}
+.rm img{width:100%;height:100%;object-fit:cover;opacity:.92;transition:transform 1.4s var(--ease),opacity .6s}
+.rm:hover img{transform:scale(1.06);opacity:1}
+.rm::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,7,15,.85))}
+.rm span{position:absolute;left:16px;right:16px;bottom:12px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:8px;color:#fff}
+.rm b{font:500 17px/1.2 Cinzel,serif;letter-spacing:.04em}
+.rm small{font-size:12.5px;color:var(--gold2);white-space:nowrap}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.photos button{border:0;padding:0;aspect-ratio:1;overflow:hidden;cursor:zoom-in;border-radius:2px;background:#000}
+.photos img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.photos button:hover img{transform:scale(1.08)}
+</style>
+<main>
+  <section class="ch" id="top" data-h="0">
+    <div class="in">
+      <span class="time"><b>00:00</b> Midnight</span>
+      <h1>24 hours at <em>Hayat Grand</em></h1>
+      <p class="lead">It’s midnight in Islamabad, and our reception is wide awake. Scroll, and spend a day with us.</p>
+      <div class="cue" aria-hidden="true"><i></i>Scroll to move the clock</div>
+    </div>
+  </section>
+
+  <section class="ch" data-h="1.5">
+    <div class="in rv"><span class="time"><b>01:30</b> Late arrival</span>
+      <div class="card"><h2>Arrive at any hour</h2><p>A delayed flight or a long drive from Lahore: whenever you reach F-7/2, someone is at the desk to welcome you, carry your bags and show you to your room.</p><p>Staff are on duty through the night, so your stay is safe and quiet.</p></div></div>
+  </section>
+
+  <section class="ch" data-h="7">
+    <div class="in rv"><span class="time"><b>07:00</b> Sunrise</span>
+      <div class="card"><figure><img src="../assets/img/g6.webp" alt="Twin room with marble and ivory panels" loading="lazy"></figure><h2>Breakfast is on us</h2><p>Wake up slowly. Breakfast is complimentary with every stay, served whenever you are ready for it.</p></div></div>
+  </section>
+
+  <section class="ch" data-h="9.5">
+    <div class="in rv"><span class="time"><b>09:30</b> Morning</span>
+      <div class="card"><h2>Same-day laundry</h2><p>Hand in your laundry or dry cleaning before 10:00 and it comes back to your room the same day, pressed and ready.</p></div></div>
+  </section>
+
+  <section class="ch" id="rooms" data-h="12">
+    <div class="in rv"><span class="time"><b>12:00</b> Noon</span>
+      <div class="card"><h2>Your room for tonight</h2><p>Five ways to stay, each with heating and air-conditioning, a satellite TV, a minibar and hot water around the clock. Tap a room for details.</p>
+        <div class="rooms" id="roomGrid"></div></div></div>
+  </section>
+
+  <section class="ch" data-h="14">
+    <div class="in rv"><span class="time"><b>14:00</b> Afternoon</span>
+      <div class="card"><figure><img src="../assets/img/g9.webp" alt="Double room with striped feature wall" loading="lazy"></figure><h2>Out into the hills</h2><p>Hire a car with an English-speaking driver, or let us plan a tour of Islamabad and Murree. We’ll have you back for dinner.</p></div></div>
+  </section>
+
+  <section class="ch" data-h="16">
+    <div class="in rv"><span class="time"><b>16:00</b> Golden hour</span>
+      <div class="card"><h2>Meetings that run on time</h2><p>Our conference room seats 35 to 45 guests, with catering from our kitchen. Free high-speed Wi-Fi runs through the house, and UPS and generator backup mean the lights never flicker.</p></div></div>
+  </section>
+
+  <section class="ch" data-h="20">
+    <div class="in rv"><span class="time"><b>20:00</b> Dinner</span>
+      <div class="card"><figure><img src="../assets/img/g12.webp" alt="Suite seating area" loading="lazy"></figure><h2>Seven cuisines, any hour</h2><p>Dine in or order to your room. The kitchen never closes.</p><div class="chips"><span>Pakistani</span><span>Continental</span><span>Italian</span><span>Turkish</span><span>Afghani</span><span>Thai</span><span>Chinese</span></div></div></div>
+  </section>
+
+  <section class="ch" data-h="22">
+    <div class="in rv"><span class="time"><b>22:00</b> Night</span>
+      <div class="card"><h2>Wind down</h2><p>Plush beds, fresh linens and rooms sanitised every day. Tap a photo to look around.</p><div class="photos" id="photos"></div></div></div>
+  </section>
+
+  <section class="ch" data-h="23.5">
+    <div class="in rv"><span class="time"><b>23:30</b> Late night</span>
+      <div class="card"><h2>Still here at 3 a.m.</h2><p>A doctor is on call 24/7, the backup power never sleeps, and reception will always pick up the phone.</p><p class="serif" style="font-size:22px;font-style:italic;color:var(--gold2);margin-top:18px">100% of guests who reviewed us on Facebook recommend Hayat Grand.</p></div></div>
+  </section>
+
+  <section class="ch" id="book" data-h="24">
+    <div class="in rv"><span class="time"><b>23:59</b> And then it starts again</span>
+      <div class="card"><h2>Book tonight</h2><p>Choose your dates and room, and your request goes straight to reservations on WhatsApp.</p>
+        <form id="bk" class="bk">
+          <label><span>Check in</span><input type="date" id="bIn" required></label>
+          <label><span>Check out</span><input type="date" id="bOut" required></label>
+          <label><span>Guests</span><select id="bG"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 adults</option><option>5–6 guests</option></select></label>
+          <label><span>Room</span><select id="bR"></select></label>
+          <button class="btn solid" type="submit">Check availability</button>
+        </form>
+        <div class="out" id="out" role="status"><p id="sum"></p><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+        <div class="contact"><a href="tel:+923138016777">+92 313 8016777</a><a href="mailto:info@hayatgrand.com">info@hayatgrand.com</a><span>House No. 10, Street No. 20, F-7/2, Islamabad</span></div>
+      </div></div>
+  </section>
+</main>
+<style>
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin-top:22px}
+.bk label{display:grid;gap:6px}
+.bk span{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
+.bk input,.bk select{background:none;border:0;border-bottom:1px solid var(--line);padding:6px 0 8px;font:400 20px "Cormorant Garamond",serif;min-height:44px;width:100%;color-scheme:dark;cursor:pointer}
+.bk select option{background:#121634}
+.bk .btn{grid-column:1/-1;margin-top:8px}
+.out{display:none;gap:14px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.out.show{display:grid}
+.contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;font-size:13.5px;color:#D9D3C6}
+.contact a:hover{color:var(--gold2)}
+@media(max-width:480px){.bk{grid-template-columns:1fr}}
+</style>
+
+<!-- MODAL + LIGHTBOX -->
+<style>
+.ov{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;background:rgba(4,6,14,.78);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
+.ov.open{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
+.md{width:min(1000px,100%);max-height:calc(100svh - 40px);overflow:auto;background:#0E1126;border:1px solid var(--line);display:grid;grid-template-columns:1.1fr 1fr;border-radius:4px}
+.md img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.md .bd{padding:clamp(24px,3.6vw,44px);position:relative}
+.md h3{font-size:clamp(28px,3vw,40px);margin-bottom:6px}
+.md .pr{color:var(--gold2);font:500 22px Cinzel,serif;margin-bottom:14px}.md .pr span{font:300 13px Montserrat,sans-serif;color:#B8B3A7}
+.md ul{list-style:none;padding:0;display:grid;gap:7px;margin:16px 0 24px;font-size:14.5px}
+.md li{display:flex;gap:10px}.md li::before{content:"✦";color:var(--gold);font-size:10px;margin-top:5px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--gold2);cursor:pointer;font-size:18px}
+#lb img{max-height:84svh;max-width:min(1100px,92vw);object-fit:contain;border-radius:3px}
+#lb .nav{position:absolute;bottom:24px;display:flex;gap:12px}
+#lb .nav button,#lb .x{width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(10,12,24,.6);color:var(--gold2);cursor:pointer;font-size:18px}
+@media(max-width:760px){.md{grid-template-columns:1fr}.md img{min-height:0;aspect-ratio:16/10}}
+</style>
+<div class="ov" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="md"><img id="mI" src="" alt=""><div class="bd"><button class="x" id="mX" aria-label="Close">✕</button><h3 id="mT"></h3><div class="pr" id="mP"></div><p id="mD" style="color:#DAD5CB"></p><ul id="mF"></ul><a class="btn solid" id="mB" href="#book">Book this room</a></div></div></div>
+<div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" id="lX" aria-label="Close">✕</button><img id="lI" src="" alt=""><div class="nav"><button id="lP" aria-label="Previous photo">←</button><button id="lN" aria-label="Next photo">→</button></div></div>
+
+<script src="../assets/js/lenis.min.js"></script>
+<script src="../assets/js/hg.js"></script>
+<script>
+{
+  const {ROOMS, PHOTOS, fmt, esc, dates, booking} = HG;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- content ----
+  $('#roomGrid').innerHTML = ROOMS.map(r => `<button class="rm" data-id="${r.id}" aria-label="${esc(r.name)}, from PKR ${fmt(r.price)} per night"><img src="../assets/img/${r.img}.webp" alt="" loading="lazy"><span><b>${esc(r.name)}</b><small>PKR ${fmt(r.price)}</small></span></button>`).join('');
+  $('#photos').innerHTML = PHOTOS.slice(0, 9).map(([f, a], i) => `<button data-i="${i}" aria-label="Open photo: ${esc(a)}"><img src="../assets/img/${f}.webp" alt="${esc(a)}" loading="lazy"></button>`).join('');
+  $('#bR').innerHTML = '<option value="">Any room</option>' + ROOMS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+
+  // ---- clock face ----
+  const NS = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 60; i++) { const a = i * 6 * Math.PI / 180, big = i % 5 === 0, r1 = big ? 160 : 166, r2 = 172; const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', 200 + r1 * Math.sin(a)); l.setAttribute('y1', 200 - r1 * Math.cos(a)); l.setAttribute('x2', 200 + r2 * Math.sin(a)); l.setAttribute('y2', 200 - r2 * Math.cos(a)); l.setAttribute('stroke', '#D8B46A'); l.setAttribute('stroke-width', big ? 2.4 : 1); l.setAttribute('stroke-opacity', big ? 1 : .55); $('#ticks').appendChild(l); }
+  ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].forEach((n, i) => { const a = i * 30 * Math.PI / 180; const t = document.createElementNS(NS, 'text'); t.setAttribute('x', 200 + 136 * Math.sin(a)); t.setAttribute('y', 208 - 136 * Math.cos(a)); t.textContent = n; $('#nums').appendChild(t); });
+
+  // ---- skyline windows ----
+  const wins = $('#wins');
+  const rnd = (a => () => (a = (a * 9301 + 49297) % 233280) / 233280)(7);
+  [[10, 260, 120, 60], [110, 230, 100, 90], [890, 250, 170, 70], [1050, 200, 150, 120], [1310, 262, 260, 60]].forEach(([x, y, w, h]) => {
+    for (let i = 0; i < Math.floor(w * h / 260); i++) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', (x + rnd() * w).toFixed(0)); r.setAttribute('y', (y + rnd() * h).toFixed(0)); r.setAttribute('width', 3); r.setAttribute('height', 4); r.setAttribute('fill', '#FFD98A'); r.dataset.t = (rnd() * 1).toFixed(2); wins.appendChild(r); }
+  });
+
+  // ---- stars ----
+  const cv = $('#stars'), cx = cv.getContext('2d'); let W = 0, H = 0, stars = [];
+  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); stars = Array.from({length: Math.round(W * H / 5200)}, () => ({x: Math.random() * W, y: Math.random() * H * .7, r: Math.random() * 1.2 + .2, p: Math.random() * 6})); };
+  size(); addEventListener('resize', size);
+
+  // ---- sky keyframes: hour, top colour, bottom colour, horizon glow ----
+  const K = [
+    [0, '#060A18', '#111B42', 'rgba(0,0,0,0)'], [4.5, '#0A0F27', '#1D2552', 'rgba(0,0,0,0)'], [5.8, '#262A5C', '#7A5A86', 'rgba(255,150,110,.25)'],
+    [6.6, '#5C5C9A', '#F2A57B', 'rgba(255,170,110,.55)'], [8, '#7FB3E3', '#F3DCC0', 'rgba(255,220,170,.25)'], [12, '#4F9BDD', '#BFE0F6', 'rgba(255,255,255,0)'],
+    [15.5, '#5C9AD6', '#E9D7AE', 'rgba(255,210,140,.2)'], [17.6, '#E08A6B', '#F6C07A', 'rgba(255,150,90,.6)'], [18.6, '#5B3F7E', '#E2766A', 'rgba(255,120,90,.5)'],
+    [19.7, '#1B2150', '#3B3166', 'rgba(120,80,140,.2)'], [21, '#0A0F27', '#18214A', 'rgba(0,0,0,0)'], [24, '#060A18', '#111B42', 'rgba(0,0,0,0)']
+  ];
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+  const mixRGBA = (a, b, t) => { const p = s => s.match(/[\d.]+/g).map(Number); const A = p(a), B = p(b); return `rgba(${A.map((v, i) => (v + (B[i] - v) * t).toFixed(i === 3 ? 2 : 0)).join(',')})`; };
+  const skyAt = h => { let i = 0; while (i < K.length - 2 && K[i + 1][0] <= h) i++; const [h0, t0, b0, g0] = K[i], [h1, t1, b1, g1] = K[i + 1]; const t = Math.min(1, Math.max(0, (h - h0) / (h1 - h0))); return [mix(t0, t1, t), mix(b0, b1, t), mixRGBA(g0, g1, t)]; };
+  const night = h => { const d = Math.min(Math.abs(h - 0), Math.abs(h - 24)); if (h >= 20.5 || h <= 4.5) return 1; if (h > 4.5 && h < 7) return 1 - (h - 4.5) / 2.5; if (h > 17.8 && h < 20.5) return (h - 17.8) / 2.7; return 0; };
+  const silhouette = h => { const n = night(h); return [mix('#2C3A5A', '#0B0F22', n), mix('#1E2740', '#05070F', n)]; };
+  const phaseName = h => h < 4.5 ? 'Night in Islamabad' : h < 6.8 ? 'Dawn over the Margallas' : h < 11 ? 'Morning' : h < 13 ? 'Noon' : h < 17 ? 'Afternoon' : h < 19.5 ? 'Sunset' : h < 23.9 ? 'Evening in F-7' : 'Midnight again';
+
+  // ---- scroll → hour ----
+  const chs = $$('.ch');
+  let anchors = [];
+  const measure = () => { anchors = chs.map(c => ({y: c.getBoundingClientRect().top + scrollY + c.offsetHeight / 2, h: +c.dataset.h})); };
+  measure(); addEventListener('resize', measure); addEventListener('load', measure);
+  const hourNow = () => {
+    const y = scrollY + innerHeight / 2;
+    if (y <= anchors[0].y) return 0;
+    for (let i = 0; i < anchors.length - 1; i++) { const a = anchors[i], b = anchors[i + 1]; if (y <= b.y) return a.h + (b.h - a.h) * ((y - a.y) / (b.y - a.y)); }
+    return 24;
+  };
+
+  const sky = $('#sky'), orb = $('#orb'), hh = $('#hh'), mh = $('#mh'), dig = $('#dig'), ph = $('#phase'), hills = $('#hills'), sk = $('#skyline'), glowH = $('#glowH');
+  const winRects = [...wins.children];
+  let shown = -1, t0 = performance.now();
+  const frame = now => {
+    const h = Math.min(23.983, hourNow());
+    if (Math.abs(h - shown) > 0.0005 || !reduce) {
+      shown = h;
+      const [top, bot, glow] = skyAt(h);
+      sky.style.setProperty('--s1', top); sky.style.setProperty('--s2', bot); glowH.style.setProperty('--hz', glow);
+      const hr = Math.floor(h), mn = Math.floor((h - hr) * 60);
+      dig.textContent = `${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')}`;
+      ph.textContent = phaseName(h);
+      hh.setAttribute('transform', `rotate(${(h % 12) * 30} 200 200)`);
+      mh.setAttribute('transform', `rotate(${(h * 60 % 60) * 6} 200 200)`);
+      const n = night(h);
+      // sun from 6 to 18.5, moon otherwise; both travel an arc across the sky
+      const isSun = h >= 6.2 && h <= 18.6;
+      orb.className = isSun ? 'sun' : 'moon';
+      const p = isSun ? (h - 6.2) / 12.4 : ((h < 6.2 ? h + 24 : h) - 18.6) / 11.6;
+      const ox = W * (.06 + p * .82), oy = H * (.62 - Math.sin(p * Math.PI) * .5);
+      orb.style.transform = `translate(${ox}px,${oy}px)`;
+      orb.style.opacity = Math.min(1, Math.sin(p * Math.PI) * 4);
+      const [c1, c2] = silhouette(h); hills.setAttribute('fill', c1); sk.setAttribute('fill', c2);
+      winRects.forEach(r => r.setAttribute('opacity', n > +r.dataset.t ? .9 : 0));
+      cv.style.opacity = n;
+      document.documentElement.style.setProperty('--glass', `rgba(10,12,24,${(.42 + (1 - n) * .2).toFixed(2)})`);
+    }
+    // twinkle
+    if (cv.style.opacity > .02) { cx.clearRect(0, 0, W, H); const t = (now - t0) / 1000; for (const s of stars) { cx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t * .8 + s.p)); cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.283); cx.fillStyle = '#fff'; cx.fill(); } }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+
+  // ---- smooth scroll + reveals ----
+  let lenis = null;
+  if (!reduce && window.Lenis) { lenis = new Lenis({lerp: .08}); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t, {duration: 2.4}) : t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .2});
+  $$('.rv').forEach(el => io.observe(el));
+
+  // ---- modal / lightbox ----
+  const lock = on => { on ? lenis?.stop() : lenis?.start(); document.body.style.overflow = on ? 'hidden' : ''; };
+  const modal = $('#modal'), lb = $('#lb'); let last = null, li = 0;
+  $('#roomGrid').addEventListener('click', e => { const b = e.target.closest('.rm'); if (!b) return; const r = ROOMS.find(x => x.id === b.dataset.id); last = b;
+    $('#mI').src = `../assets/img/${r.img}.webp`; $('#mI').alt = r.name; $('#mT').textContent = r.name; $('#mP').innerHTML = `PKR ${fmt(r.price)} <span>per night + GST</span>`; $('#mD').textContent = r.desc;
+    $('#mF').innerHTML = [r.guests, r.bed, r.size].concat(r.feat).map(s => `<li>${esc(s)}</li>`).join(''); $('#mB').dataset.id = r.id; modal.classList.add('open'); lock(true); $('#mX').focus(); });
+  const closeM = () => { modal.classList.remove('open'); lock(false); last?.focus(); };
+  $('#mX').onclick = closeM; modal.onclick = e => { if (e.target === modal) closeM(); };
+  $('#mB').addEventListener('click', () => { $('#bR').value = $('#mB').dataset.id; modal.classList.remove('open'); lock(false); });
+  const showL = i => { li = (i + 9) % 9; const [f, a] = PHOTOS[li]; $('#lI').src = `../assets/img/${f}.webp`; $('#lI').alt = a; };
+  $('#photos').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; last = b; showL(+b.dataset.i); lb.classList.add('open'); lock(true); $('#lX').focus(); });
+  const closeL = () => { lb.classList.remove('open'); lock(false); last?.focus(); };
+  $('#lX').onclick = closeL; $('#lP').onclick = () => showL(li - 1); $('#lN').onclick = () => showL(li + 1); lb.onclick = e => { if (e.target === lb) closeL(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (lb.classList.contains('open')) closeL(); else if (modal.classList.contains('open')) closeM(); } if (lb.classList.contains('open')) { if (e.key === 'ArrowRight') showL(li + 1); if (e.key === 'ArrowLeft') showL(li - 1); } });
+
+  // ---- booking ----
+  dates($('#bIn'), $('#bOut'));
+  $('#bk').addEventListener('submit', e => { e.preventDefault(); const b = booking({checkIn: $('#bIn').value, checkOut: $('#bOut').value, guests: $('#bG').value, roomId: $('#bR').value}); $('#sum').textContent = b.summary; $('#wa').href = b.url; $('#out').classList.add('show'); });
+}
+</script>
+</body>
+</html>

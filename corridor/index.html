@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk the Corridor · Hayat Grand</title>
+<meta name="description" content="Walk the corridor of Hayat Grand, Islamabad: room doors open as you pass, and reception waits at the end.">
+<style>
+/* VOICE: hushed, intimate, a guided walk with a porter
+   IDEA: the website is the hotel corridor itself: emerald walls, brass numbers, a burgundy runner
+   PICTURE: a true 3D hallway you move through by scrolling; each door swings open onto a real room
+   COLOUR and TYPE: emerald #0E3A2D, walnut #2A1A12, brass #C9A45A, burgundy carpet #5A1220, ivory #F3EEE4; Cinzel, Cormorant Garamond, Montserrat
+   LAYOUT: lobby intro > pinned 3D corridor (five doors, reception at the end) > reception notices > registration card > footer */
+@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(../assets/fonts/cinzel-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Cinzel;font-weight:600;font-display:swap;src:url(../assets/fonts/cinzel-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:italic;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:300;font-display:swap;src:url(../assets/fonts/montserrat-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:400;font-display:swap;src:url(../assets/fonts/montserrat-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(../assets/fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+:root{--em:#0E3A2D;--em2:#08251C;--wal:#2A1A12;--brass:#C9A45A;--brass2:#ECD49A;--bur:#5A1220;--iv:#F3EEE4;--ease:cubic-bezier(.19,1,.22,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{overflow-x:clip}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:#07120E;color:var(--iv);font:300 16px/1.75 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:.05em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border:1px solid var(--brass);border-radius:2px;background:none;color:var(--brass2);font:500 11.5px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background .6s var(--ease),color .6s}
+.btn:hover,.btn:focus-visible{background:var(--brass);color:#120C08}
+.btn.solid{background:linear-gradient(180deg,#E8CF8E,#B98F45);color:#1A110A;border-color:#E8CF8E}
+.btn.solid:hover{background:var(--brass2)}
+.lbl{font:500 11px Montserrat,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--brass)}
+:focus-visible{outline:1px solid var(--brass2);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<style>
+header{position:fixed;inset:0 0 auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:20px max(4vw,18px);pointer-events:none}
+header>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:12px}.logo img{width:36px}.logo b{display:block;font:500 15px/1 Cinzel,serif;letter-spacing:.24em}.logo small{display:block;font-size:8px;letter-spacing:.44em;color:var(--brass);margin-top:6px}
+header .btn{min-height:42px;padding:0 20px;background:rgba(7,18,14,.5);backdrop-filter:blur(8px)}
+</style>
+<header><a class="logo" href="#lobby" aria-label="Hayat Grand"><img src="../assets/img/crest.png" alt=""><span><b>HAYAT GRAND</b><small>ISLAMABAD</small></span></a><a class="btn" href="#register">Reserve</a></header>
+
+<!-- LOBBY -->
+<style>
+#lobby{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#3A1A10,transparent 55%),radial-gradient(ellipse at 50% 0%,#12402F,transparent 60%),#07120E;padding:110px 20px 60px}
+#lobby .in{display:grid;justify-items:center;gap:20px;max-width:760px}
+#lobby h1{font-size:clamp(40px,6vw,88px)}
+#lobby p{font:italic 400 clamp(20px,2vw,27px)/1.45 "Cormorant Garamond",serif;color:#E7E0D1;max-width:34ch}
+.keycard{width:min(320px,70vw);aspect-ratio:85.6/54;border-radius:14px;background:linear-gradient(135deg,#123F31,#071F17 60%,#0E3428);border:1px solid rgba(236,212,154,.5);box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12);position:relative;overflow:hidden;transform:rotate(-8deg);animation:float 6s ease-in-out infinite}
+.keycard::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 48%,transparent 60%);animation:sheen 4.5s ease-in-out infinite}
+.keycard img{position:absolute;left:22px;top:20px;width:52px}
+.keycard b{position:absolute;left:22px;bottom:18px;font:500 13px Cinzel,serif;letter-spacing:.3em;color:var(--brass2)}
+.keycard span{position:absolute;right:20px;bottom:16px;font:500 26px Cinzel,serif;color:var(--brass2)}
+.keycard i{position:absolute;right:22px;top:24px;width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#F2DCA2,#B48A42)}
+@keyframes float{50%{transform:rotate(-5deg) translateY(-10px)}}
+@keyframes sheen{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+.walk{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:12px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass2)}
+.walk i{width:1px;height:46px;background:linear-gradient(var(--brass),transparent)}
+</style>
+<section id="lobby">
+  <div class="in">
+    <div class="keycard" aria-hidden="true"><img src="../assets/img/crest.png" alt=""><i></i><b>HAYAT GRAND</b><span>101</span></div>
+    <span class="lbl">Good evening, and welcome</span>
+    <h1>Your room is down the hall</h1>
+    <p>Take your key. Scroll to walk the corridor, and each door will open as you pass. Reception is at the end, open all night.</p>
+    <a class="walk" href="#hall"><i></i>Start walking</a>
+  </div>
+</section>
+
+<!-- CORRIDOR -->
+<style>
+#hall{position:relative;height:900vh}
+.scene{position:sticky;top:0;height:100svh;overflow:hidden;perspective:var(--persp,760px);perspective-origin:50% 46%;background:#050C09}
+.world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.pl{position:absolute;left:0;top:0;transform-style:preserve-3d;backface-visibility:hidden}
+.wall{background:
+  repeating-linear-gradient(90deg,transparent 0 calc(var(--pw) - 2px),rgba(201,164,90,.22) calc(var(--pw) - 2px) var(--pw)),
+  linear-gradient(180deg,#0B3226 0%,#0F3D2F 30%,#0C3428 60%,#C9A45A 60.3%,#E3C988 60.6%,#C9A45A 60.9%,#2B1B12 61%,#21140D 96%,#C9A45A 96.2%,#1A100A 96.6%)}
+.floor{background:
+  linear-gradient(90deg,#1A0B0F 0 14%,#C9A45A 14% 14.4%,transparent 14.4% 85.6%,#C9A45A 85.6% 86%,#1A0B0F 86%),
+  repeating-linear-gradient(45deg,transparent 0 46px,rgba(201,164,90,.28) 46px 48px),
+  repeating-linear-gradient(-45deg,transparent 0 46px,rgba(201,164,90,.28) 46px 48px),
+  #4E0F1C}
+.ceil{background:radial-gradient(circle at 50% 50%,rgba(255,236,190,.95) 0 10px,rgba(255,214,150,.25) 11px,transparent 60px) 50% 0/100% 640px,#0B1712}
+.end{background:radial-gradient(ellipse at 50% 30%,#1C5A45,#0B2C22 70%);display:grid;place-items:center;text-align:center}
+.end .rec{display:grid;justify-items:center;gap:14px;transform:translateZ(1px)}
+.end img{width:22%}
+.end h2{font-size:56px;color:var(--brass2);letter-spacing:.14em}
+.end p{font:italic 400 30px "Cormorant Garamond",serif;color:#EAE2D2}
+.end .desk{position:absolute;left:18%;right:18%;bottom:0;height:24%;background:linear-gradient(180deg,#C9A45A 0 2%,#3A2416 2% 100%);box-shadow:inset 0 10px 30px rgba(0,0,0,.5)}
+.sconce{position:absolute;width:30px;height:56px;margin-left:-15px;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,#FFF3D2,#F2C878);box-shadow:0 0 30px 12px rgba(255,210,140,.55),0 0 120px 60px rgba(255,200,120,.18)}
+.sconce::after{content:"";position:absolute;left:50%;top:56px;width:4px;height:22px;margin-left:-2px;background:var(--brass)}
+.door{position:absolute;bottom:3.4%;transform-style:preserve-3d}
+.door .frame{position:absolute;inset:0;border:14px solid #3A2416;outline:3px solid var(--brass);box-shadow:inset 0 0 40px rgba(0,0,0,.7);overflow:hidden;background:#000}
+.door .frame img{width:100%;height:100%;object-fit:cover}
+.door .leaf{position:absolute;inset:14px;transform-origin:0 50%;transform-style:preserve-3d;cursor:pointer;
+  background:linear-gradient(180deg,transparent 6%,rgba(0,0,0,.25) 6% 6.6%,transparent 6.6% 44%,rgba(0,0,0,.25) 44% 44.6%,transparent 44.6% 52%,rgba(0,0,0,.25) 52% 52.6%,transparent 52.6% 93%,rgba(0,0,0,.25) 93% 93.6%,transparent 93.6%),
+             linear-gradient(90deg,transparent 10%,rgba(0,0,0,.22) 10% 11%,transparent 11% 89%,rgba(0,0,0,.22) 89% 90%,transparent 90%),
+             linear-gradient(100deg,#4A2C1A,#2E1B10 50%,#40261A);box-shadow:inset 0 0 0 1px rgba(201,164,90,.3)}
+.door .plate{position:absolute;left:50%;top:18%;transform:translateX(-50%);padding:6px 16px;background:linear-gradient(180deg,#F2DCA2,#B48A42);color:#2A1A0C;font:600 26px Cinzel,serif;letter-spacing:.1em;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.door .knob{position:absolute;right:9%;top:52%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF1C4,#B48A42);box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.door .sign{position:absolute;left:0;right:0;top:-74px;text-align:center;font:500 20px Cinzel,serif;letter-spacing:.16em;color:var(--brass2);text-shadow:0 2px 10px rgba(0,0,0,.8);white-space:nowrap}
+.fog{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 30% 34% at 50% 46%,rgba(3,8,6,.0),rgba(3,8,6,0) 40%),radial-gradient(ellipse at 50% 46%,transparent 40%,rgba(2,6,4,.7) 100%)}
+/* HUD */
+.hud{position:absolute;left:max(3vw,16px);top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:6px}
+.hud button{display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;padding:6px 0;font:500 12px Cinzel,serif;letter-spacing:.18em;color:rgba(243,238,228,.45);transition:color .5s}
+.hud button i{width:18px;height:1px;background:currentColor;transition:width .6s var(--ease)}
+.hud button em{font-style:normal}.hud button.on{color:var(--brass2)}.hud button.on i{width:40px}
+.info{position:absolute;right:max(3vw,16px);bottom:max(4vh,20px);z-index:5;width:min(400px,calc(100vw - 32px));background:rgba(7,18,14,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(201,164,90,.4);padding:24px 26px;opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);pointer-events:none}
+.info.show{opacity:1;transform:none;pointer-events:auto}
+.info h3{font-size:26px;margin:6px 0 4px}
+.info .sp{font-size:13px;color:#CFC8B8;letter-spacing:.04em}
+.info .pr{font:500 22px Cinzel,serif;color:var(--brass2);margin:12px 0 16px}.info .pr span{font:300 12.5px Montserrat,sans-serif;color:#B8B1A3}
+.info .acts{display:flex;gap:10px;flex-wrap:wrap}
+.info .btn{min-height:44px;padding:0 18px}
+.progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(201,164,90,.18);z-index:5}
+.progress i{position:absolute;inset:0;background:var(--brass);transform-origin:left;transform:scaleX(0)}
+.arrive{position:absolute;left:50%;bottom:12vh;z-index:6;transform:translate(-50%,20px);opacity:0;transition:opacity .8s var(--ease),transform .8s var(--ease);pointer-events:none;text-align:center;display:grid;justify-items:center;gap:14px}
+.arrive.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.arrive p{font:italic 400 24px "Cormorant Garamond",serif;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+@media(max-width:760px){.hud{top:auto;bottom:auto;top:90px;transform:none;grid-auto-flow:column;gap:12px;left:16px;right:16px;overflow-x:auto}.hud button{font-size:11px;white-space:nowrap;flex:0 0 auto}.hud button i{display:none}.hud button em{display:none}.info{right:16px;bottom:16px;padding:18px}}
+/* key-card cursor */
+.kc{position:fixed;left:0;top:0;z-index:50;width:62px;height:40px;margin:14px 0 0 14px;border-radius:6px;background:linear-gradient(135deg,#123F31,#071F17);border:1px solid rgba(236,212,154,.6);box-shadow:0 8px 18px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .4s;display:grid;place-items:center;font:600 11px Cinzel,serif;color:var(--brass2);letter-spacing:.1em}
+.kc.on{opacity:1}
+.kc.unlock{background:linear-gradient(135deg,#E8CF8E,#B98F45);color:#1A110A}
+</style>
+<section id="hall" aria-label="The corridor: five rooms and reception">
+  <div class="scene" id="scene">
+    <div class="world" id="world"></div>
+    <div class="fog"></div>
+    <nav class="hud" id="hud" aria-label="Jump to a room"></nav>
+    <div class="info" id="info" role="status" aria-live="polite"><span class="lbl" id="iNo"></span><h3 id="iName"></h3><div class="sp" id="iSp"></div><div class="pr" id="iPr"></div><div class="acts"><button class="btn solid" id="iOpen">Step inside</button><a class="btn" id="iBook" href="#register">Reserve</a></div></div>
+    <div class="arrive" id="arrive"><p>You’ve reached reception. We’re here all night.</p><a class="btn solid" href="#register">Fill in your registration card</a></div>
+    <div class="progress"><i id="prog"></i></div>
+  </div>
+</section>
+<div class="kc" id="kc" aria-hidden="true">KEY</div>
+
+<!-- NOTICES -->
+<style>
+#notices{padding:clamp(100px,12vw,160px) 0;background:radial-gradient(ellipse at 50% 0%,#12402F,transparent 60%),#07120E}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
+.nh{text-align:center;display:grid;justify-items:center;gap:14px;margin-bottom:56px}
+.nh h2{font-size:clamp(32px,4vw,56px)}
+.nh p{font:italic 400 22px "Cormorant Garamond",serif;color:#DCD4C4}
+.plaques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plaque{position:relative;padding:30px 26px 28px;background:linear-gradient(160deg,#3A2416,#22150D);border:1px solid rgba(201,164,90,.45);box-shadow:inset 0 0 0 6px #2A1A10,inset 0 0 0 7px rgba(201,164,90,.35),0 20px 40px -24px rgba(0,0,0,.8)}
+.plaque::before,.plaque::after{content:"";position:absolute;top:14px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF1C4,#B48A42)}
+.plaque::before{left:14px}.plaque::after{right:14px}
+.plaque b{display:block;font:500 19px Cinzel,serif;letter-spacing:.06em;color:var(--brass2);margin:8px 0 6px}
+.plaque span{font-size:14.5px;color:#D6CDBD}
+@media(max-width:860px){.plaques{grid-template-columns:1fr 1fr}}@media(max-width:520px){.plaques{grid-template-columns:1fr}}
+</style>
+<section id="notices">
+  <div class="wrap">
+    <div class="nh"><span class="lbl">From the front desk</span><h2>Ask us for anything</h2><p>Every room has heating and air-conditioning, a satellite TV, a minibar and hot water around the clock.</p></div>
+    <div class="plaques">
+      <div class="plaque"><b>Breakfast</b><span>Complimentary with every stay.</span></div>
+      <div class="plaque"><b>Room service</b><span>Seven cuisines, 24 hours a day.</span></div>
+      <div class="plaque"><b>Laundry</b><span>Same-day if handed in before 10:00 a.m.</span></div>
+      <div class="plaque"><b>Car hire &amp; tours</b><span>English-speaking drivers; Islamabad and Murree.</span></div>
+      <div class="plaque"><b>Doctor on call</b><span>Medical help, any hour.</span></div>
+      <div class="plaque"><b>Conference room</b><span>Seats 35–45 guests, with catering.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION CARD -->
+<style>
+#register{padding:clamp(90px,11vw,150px) 0;background:#0A1712}
+.reg{max-width:860px;margin:0 auto;background:#F4EEE2;color:#2A1F16;padding:clamp(28px,4vw,54px);box-shadow:0 40px 80px -40px rgba(0,0,0,.9);position:relative}
+.reg::before{content:"";position:absolute;inset:12px;border:1px solid rgba(140,104,48,.45);pointer-events:none}
+.reg .top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:2px solid #2A1F16;padding-bottom:16px;margin-bottom:26px;flex-wrap:wrap}
+.reg .top b{font:600 24px Cinzel,serif;letter-spacing:.16em}
+.reg .top span{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#8C6830}
+.reg .top img{width:48px;filter:brightness(.6) sepia(1) saturate(2)}
+.reg form{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.reg label{display:grid;gap:4px}
+.reg label.full{grid-column:1/-1}
+.reg span.k{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#8C6830}
+.reg input,.reg select{border:0;border-bottom:1px dashed #6E5A44;background:none;padding:6px 0;font:400 21px "Cormorant Garamond",serif;color:#1E150E;min-height:44px;width:100%;cursor:pointer}
+.reg .btn{grid-column:1/-1;background:#0E3A2D;color:var(--brass2);border-color:#0E3A2D;min-height:56px}
+.reg .btn:hover{background:#C9A45A;color:#1A110A}
+.reg .out{grid-column:1/-1;display:none;gap:12px;padding-top:16px;border-top:1px dashed #6E5A44;font-size:15px}
+.reg .out.show{display:grid}
+.reg .out .btn{background:#25D366;border-color:#25D366;color:#fff}
+@media(max-width:560px){.reg form{grid-template-columns:1fr}}
+footer{padding:50px 0 40px;text-align:center;font-size:13px;color:#A69F90;display:grid;gap:8px}
+footer a:hover{color:var(--brass2)}
+</style>
+<section id="register">
+  <div class="wrap">
+    <div class="reg">
+      <div class="top"><b>REGISTRATION CARD</b><span>Hayat Grand · F-7/2 Islamabad</span><img src="../assets/img/crest.png" alt=""></div>
+      <form id="rf">
+        <label class="full"><span class="k">Guest name</span><input id="rName" autocomplete="name" placeholder="Your name"></label>
+        <label><span class="k">Arrival</span><input type="date" id="rIn" required></label>
+        <label><span class="k">Departure</span><input type="date" id="rOut" required></label>
+        <label><span class="k">Guests</span><select id="rG"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 adults</option><option>5–6 guests</option></select></label>
+        <label><span class="k">Room</span><select id="rR"></select></label>
+        <button class="btn" type="submit">Check availability</button>
+        <div class="out" id="rOutBox" role="status"><span id="rSum"></span><a class="btn" id="rWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+      </form>
+    </div>
+  </div>
+  <footer><span>House No. 10, Street No. 20, F-7/2, Islamabad · Open 24 hours</span><span><a href="tel:+923138016777">+92 313 8016777</a> · <a href="mailto:info@hayatgrand.com">info@hayatgrand.com</a> · <a href="https://www.facebook.com/HGrandGuestHouse" target="_blank" rel="noopener">Facebook</a></span></footer>
+</section>
+
+<!-- ROOM MODAL -->
+<style>
+.ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(3,8,6,.82);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility 0s .6s}
+.ov.open{opacity:1;visibility:visible;transition:opacity .6s var(--ease)}
+.md{width:min(1000px,100%);max-height:calc(100svh - 40px);overflow:auto;background:#0B1C16;border:1px solid rgba(201,164,90,.4);display:grid;grid-template-columns:1.1fr 1fr}
+.md img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.md .bd{padding:clamp(24px,3.6vw,44px);position:relative}
+.md h3{font-size:clamp(28px,3vw,40px);margin:8px 0 6px}
+.md .pr{color:var(--brass2);font:500 22px Cinzel,serif;margin-bottom:12px}.md .pr span{font:300 13px Montserrat,sans-serif;color:#B8B1A3}
+.md ul{list-style:none;padding:0;display:grid;gap:7px;margin:14px 0 24px;font-size:14.5px}
+.md li{display:flex;gap:10px}.md li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border:1px solid var(--brass);transform:rotate(45deg)}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,90,.5);background:none;color:var(--brass2);cursor:pointer;font-size:18px}
+@media(max-width:760px){.md{grid-template-columns:1fr}.md img{min-height:0;aspect-ratio:16/10}}
+</style>
+<div class="ov" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="md"><img id="mI" src="" alt=""><div class="bd"><button class="x" id="mX" aria-label="Close">✕</button><span class="lbl" id="mNo"></span><h3 id="mT"></h3><div class="pr" id="mP"></div><p id="mD" style="color:#D8D0C0"></p><ul id="mF"></ul><a class="btn solid" id="mB" href="#register">Reserve this room</a></div></div></div>
+
+<script src="../assets/js/lenis.min.js"></script>
+<script src="../assets/js/hg.js"></script>
+<script>
+{
+  const {ROOMS, fmt, esc, dates, booking} = HG;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const world = $('#world'), scene = $('#scene'), hall = $('#hall');
+  let G = {}, doors = [];
+
+  // ---- build the 3D corridor (sized to the viewport) ----
+  const build = () => {
+    const vw = innerWidth, vh = innerHeight, small = vw < 760;
+    const W = Math.round(Math.max(620, Math.min(1200, vw * (small ? 1.5 : .9))));
+    const H = Math.round(Math.max(560, vh * .98));
+    const doorH = Math.round(H * .58), doorW = Math.round(doorH * .64), gap = Math.round(H * 1.25);
+    const first = Math.round(H * 1.1), L = first + gap * 5 + H * .9;
+    G = {W, H, L, doorH, doorW, gap, first, small};
+    scene.style.setProperty('--persp', Math.round(Math.max(560, vh * .85)) + 'px');
+    const pw = Math.round(H * .55);
+    const wallStyle = `width:${L}px;height:${H}px;--pw:${pw}px`;
+    let html = '';
+    html += `<div class="pl wall" id="wl" style="${wallStyle};transform:translate(-50%,-50%) translateX(${-W / 2}px) translateZ(${-L / 2}px) rotateY(90deg)"></div>`;
+    html += `<div class="pl wall" id="wr" style="${wallStyle};transform:translate(-50%,-50%) translateX(${W / 2}px) translateZ(${-L / 2}px) rotateY(-90deg)"></div>`;
+    html += `<div class="pl floor" style="width:${W}px;height:${L}px;transform:translate(-50%,-50%) translateY(${H / 2}px) translateZ(${-L / 2}px) rotateX(90deg)"></div>`;
+    html += `<div class="pl ceil" style="width:${W}px;height:${L}px;transform:translate(-50%,-50%) translateY(${-H / 2}px) translateZ(${-L / 2}px) rotateX(-90deg)"></div>`;
+    html += `<div class="pl end" style="width:${W}px;height:${H}px;transform:translate(-50%,-50%) translateZ(${-L}px)"><div class="rec"><img src="../assets/img/crest.png" alt=""><h2>RECEPTION</h2><p>Open all night</p></div><div class="desk"></div></div>`;
+    world.innerHTML = html;
+    const wl = $('#wl'), wr = $('#wr');
+    // sconces between doors on both walls
+    for (let d = first - gap / 2; d < L - H * .5; d += gap / 2) {
+      [wl, wr].forEach((w, k) => { const s = document.createElement('i'); s.className = 'sconce'; s.style.left = (k === 0 ? d : L - d) + 'px'; s.style.top = Math.round(H * .26) + 'px'; w.appendChild(s); });
+    }
+    doors = ROOMS.map((r, i) => {
+      const d = first + gap * i, left = i % 2 === 0;
+      const el = document.createElement('div');
+      el.className = 'door';
+      el.style.cssText = `width:${doorW}px;height:${doorH}px;left:${(left ? d : L - d) - doorW / 2}px`;
+      el.innerHTML = `<div class="frame"><img src="../assets/img/${r.img}.webp" alt="" loading="lazy"></div><div class="leaf" data-id="${r.id}" data-cursor><span class="plate">${r.no}</span><span class="knob"></span></div><div class="sign">${esc(r.name)}</div>`;
+      (left ? wl : wr).appendChild(el);
+      // the hinge on each wall sits on the edge nearest the viewer, so the door swings away into the room
+      const leaf = el.querySelector('.leaf');
+      leaf.style.transformOrigin = left ? '0 50%' : '100% 50%';
+      return {r, d, left, leaf, open: -1};
+    });
+    $('#hud').innerHTML = ROOMS.map((r, i) => `<button data-i="${i}"><i></i>${r.no}<em> · ${esc(r.name)}</em></button>`).join('') + `<button data-i="5"><i></i>Reception</button>`;
+  };
+  build();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { build(); }, 200); });
+
+  // ---- camera ----
+  const progress = () => { const r = hall.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (hall.offsetHeight - innerHeight))); };
+  const camFor = p => p * (G.L - G.H * 1.05);
+  let mx = 0, my = 0, cmx = 0, cmy = 0, cur = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  const info = $('#info'), hud = $('#hud'), prog = $('#prog'), arrive = $('#arrive');
+  let shownRoom = null;
+  const tick = () => {
+    const p = progress(), target = camFor(p);
+    cur += (target - cur) * (reduce ? 1 : .12);
+    cmx += (mx - cmx) * .05; cmy += (my - cmy) * .05;
+    const bob = reduce ? 0 : Math.sin(cur / 260) * 4;
+    world.style.transform = `rotateY(${(cmx * 7).toFixed(2)}deg) rotateX(${(-cmy * 3).toFixed(2)}deg) translateY(${bob.toFixed(1)}px) translateZ(${cur.toFixed(1)}px)`;
+    prog.style.transform = `scaleX(${p})`;
+    let near = null, best = 1e9;
+    doors.forEach(o => {
+      const ahead = o.d - cur;
+      const t = Math.min(1, Math.max(0, 1 - (ahead - G.H * .45) / (G.H * .9)));
+      if (Math.abs(t - o.open) > .002) { o.open = t; o.leaf.style.transform = `rotateY(${(o.left ? 1 : -1) * t * 100}deg)`; }
+      if (ahead > G.H * .25 && ahead < G.H * 1.6 && ahead < best) { best = ahead; near = o; }
+    });
+    if (near !== shownRoom) {
+      shownRoom = near;
+      if (near) { const r = near.r; $('#iNo').textContent = 'Room ' + r.no; $('#iName').textContent = r.name; $('#iSp').textContent = `${r.guests} · ${r.bed}${r.size === 'Generous' ? '' : ' · ' + r.size}`; $('#iPr').innerHTML = `PKR ${fmt(r.price)} <span>per night + GST</span>`; $('#iOpen').dataset.id = r.id; $('#iBook').dataset.id = r.id; }
+      info.classList.toggle('show', !!near);
+      [...hud.children].forEach((b, i) => b.classList.toggle('on', near ? doors[i] === near : false));
+    }
+    const atEnd = p > .93;
+    arrive.classList.toggle('show', atEnd);
+    hud.lastElementChild.classList.toggle('on', atEnd);
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  // ---- smooth scroll, jumps ----
+  let lenis = null;
+  if (!reduce && window.Lenis) { lenis = new Lenis({lerp: .07}); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  const scrollToY = y => lenis ? lenis.scrollTo(y, {duration: 2.2}) : scrollTo({top: y, behavior: reduce ? 'auto' : 'smooth'});
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); scrollToY(t.getBoundingClientRect().top + scrollY); });
+  hud.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i;
+    const camTarget = i < 5 ? doors[i].d - G.H * .9 : G.L;
+    const p = Math.min(1, camTarget / (G.L - G.H * 1.05));
+    scrollToY(hall.offsetTop + p * (hall.offsetHeight - innerHeight));
+  });
+
+  // ---- key-card cursor ----
+  const kc = $('#kc');
+  if (matchMedia('(pointer:fine)').matches && !reduce) {
+    addEventListener('pointermove', e => { kc.style.transform = `translate(${e.clientX}px,${e.clientY}px) rotate(-12deg)`; });
+    scene.addEventListener('pointerenter', () => kc.classList.add('on')); scene.addEventListener('pointerleave', () => kc.classList.remove('on'));
+    world.addEventListener('pointerover', e => { const l = e.target.closest('.leaf'); kc.classList.toggle('unlock', !!l); kc.textContent = l ? 'OPEN' : 'KEY'; });
+  }
+
+  // ---- room details ----
+  const modal = $('#modal'); let last = null;
+  const lock = on => { on ? lenis?.stop() : lenis?.start(); document.body.style.overflow = on ? 'hidden' : ''; };
+  const openRoom = id => { const r = ROOMS.find(x => x.id === id); if (!r) return; last = document.activeElement;
+    $('#mI').src = `../assets/img/${r.img}.webp`; $('#mI').alt = r.name; $('#mNo').textContent = 'Room ' + r.no; $('#mT').textContent = r.name; $('#mP').innerHTML = `PKR ${fmt(r.price)} <span>per night + GST</span>`; $('#mD').textContent = r.desc;
+    $('#mF').innerHTML = [r.guests, r.bed, r.size].concat(r.feat).map(s => `<li>${esc(s)}</li>`).join(''); $('#mB').dataset.id = r.id; modal.classList.add('open'); lock(true); $('#mX').focus(); };
+  const closeRoom = () => { modal.classList.remove('open'); lock(false); last?.focus(); };
+  world.addEventListener('click', e => { const l = e.target.closest('.leaf'); if (l) openRoom(l.dataset.id); });
+  $('#iOpen').onclick = () => openRoom($('#iOpen').dataset.id);
+  $('#iBook').addEventListener('click', () => { $('#rR').value = $('#iBook').dataset.id; });
+  $('#mX').onclick = closeRoom; modal.onclick = e => { if (e.target === modal) closeRoom(); };
+  $('#mB').addEventListener('click', () => { $('#rR').value = $('#mB').dataset.id; modal.classList.remove('open'); lock(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeRoom(); });
+
+  // ---- registration ----
+  $('#rR').innerHTML = '<option value="">Any room</option>' + ROOMS.map(r => `<option value="${r.id}">${r.no} · ${esc(r.name)}</option>`).join('');
+  dates($('#rIn'), $('#rOut'));
+  $('#rf').addEventListener('submit', e => { e.preventDefault(); const b = booking({checkIn: $('#rIn').value, checkOut: $('#rOut').value, guests: $('#rG').value, roomId: $('#rR').value, name: $('#rName').value.trim()}); $('#rSum').textContent = b.summary; $('#rWa').href = b.url; $('#rOutBox').classList.add('show'); });
+}
+</script>
+</body>
+</html>

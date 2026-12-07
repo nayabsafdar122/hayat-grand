@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayat Grand · Four concepts</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Cinzel;font-weight:500;font-display:swap;src:url(../assets/fonts/cinzel-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:italic;font-display:swap;src:url(../assets/fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:500;font-display:swap;src:url(../assets/fonts/montserrat-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:500;font-display:swap;src:url(../assets/fonts/bodoni-moda-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Pinyon Script";font-weight:400;font-display:swap;src:url(../assets/fonts/pinyon-script-latin-400-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}
+body{background:#0C0B0A;color:#F3EEE4;font:400 15px/1.6 Montserrat,sans-serif;min-height:100svh}
+a{color:inherit;text-decoration:none}
+header{padding:clamp(40px,7vw,90px) max(5vw,20px) 30px;display:grid;gap:10px}
+header img{width:60px}
+header h1{font:500 clamp(34px,5vw,64px)/1 Cinzel,serif;letter-spacing:.08em}
+header p{font:italic 400 clamp(19px,1.8vw,24px) "Cormorant Garamond",serif;color:#BDB4A4;max-width:50ch}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:0 0 2px}
+.c{position:relative;height:min(76svh,720px);min-height:460px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.c::before{content:"";position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.19,1,.22,1)}
+.c:hover::before,.c:focus-visible::before{transform:scale(1.06)}
+.c>*{position:relative}
+.c .n{position:absolute;top:24px;left:28px;font:500 11px Montserrat;letter-spacing:.3em;opacity:.8}
+.c h2{font-weight:500;line-height:1;margin-bottom:12px}
+.c p{max-width:30ch;opacity:.85;font-size:14px}
+.c .go{margin-top:20px;font:500 11px Montserrat;letter-spacing:.26em;text-transform:uppercase;display:inline-flex;gap:10px;align-items:center}
+.c .go::after{content:"";width:28px;height:1px;background:currentColor;transition:width .6s cubic-bezier(.19,1,.22,1)}
+.c:hover .go::after{width:60px}
+:focus-visible{outline:2px solid #E2C27C;outline-offset:-6px}
+.day::before{background:radial-gradient(circle at 70% 30%,#FFD58A 0 40px,rgba(255,213,138,.35) 41px,transparent 140px),linear-gradient(180deg,#1A2350,#E58D5B 70%,#F6C48A)}
+.day h2{font:500 clamp(30px,2.8vw,42px) Cinzel,serif;letter-spacing:.04em}
+.cor::before{background:radial-gradient(ellipse at 50% 45%,rgba(226,194,124,.35),transparent 35%),conic-gradient(from 0deg at 50% 45%,#0E2A20 0 12.5%,#071812 0 37.5%,#4A0E18 0 62.5%,#071812 0 87.5%,#0E2A20 0)}
+.cor h2{font:500 clamp(30px,2.8vw,42px) Cinzel,serif;letter-spacing:.04em;color:#E2C27C}
+.inv{color:#2B1D14}
+.inv::before{background:#E8DFCD}
+.inv .n{color:#7A1426}
+.inv h2{font:400 clamp(44px,4vw,60px) "Pinyon Script",cursive;color:#7A1426}
+.inv .seal{position:absolute;top:24%;left:50%;width:110px;height:110px;margin-left:-55px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#B23A4A,#7A1426 45%,#4E0A17);box-shadow:0 8px 16px rgba(0,0,0,.35);display:grid;place-items:center}
+.inv .seal img{width:56%;filter:sepia(1) saturate(.5) brightness(.55)}
+.jou{color:#0E0E0E}
+.jou::before{background:#F1EEE8}
+.jou .mast{position:absolute;top:56px;left:20px;right:20px;font:500 clamp(40px,4.2vw,64px)/.9 "Bodoni Moda",serif;letter-spacing:-.03em;border-bottom:2px solid #0E0E0E;padding-bottom:10px}
+.jou h2{font:500 clamp(34px,3vw,46px) "Bodoni Moda",serif;letter-spacing:-.02em}
+.jou h2 em{color:#B3122E}
+.jou .go{color:#B3122E}
+footer{padding:30px max(5vw,20px) 50px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#8F8778;font-size:13px}
+footer a{border-bottom:1px solid currentColor}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.c{height:auto;min-height:420px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/img/crest.png" alt="">
+  <h1>Four ideas</h1>
+  <p>Four different ways the Hayat Grand website could feel. Each one is a full, working page with rooms, booking and photos. Open each, then pick the one you like.</p>
+</header>
+<main class="grid">
+  <a class="c day" href="../day/"><span class="n">01</span><h2>24 hours at Hayat Grand</h2><p>Scroll moves a clock through one day in Islamabad. The sky changes from midnight to sunrise to night again.</p><span class="go">Open</span></a>
+  <a class="c cor" href="../corridor/"><span class="n">02</span><h2>Walk the corridor</h2><p>You walk down a 3D hotel corridor. Each room’s door opens as you pass it, and reception is at the end.</p><span class="go">Open</span></a>
+  <a class="c inv" href="../invitation/"><span class="n">03</span><span class="seal"><img src="../assets/img/crest.png" alt=""></span><h2>The invitation</h2><p>Break a wax seal to open an envelope. Inside: an invitation, key cards that flip, and a guest book to sign.</p><span class="go">Open</span></a>
+  <a class="c jou" href="../journal/"><span class="n">04</span><span class="mast">HAYAT GRAND</span><h2>The <em>Journal</em></h2><p>The hotel as a fashion magazine: a cover, a contents page, room features and a photo essay.</p><span class="go">Open</span></a>
+</main>
+<footer><span>Hayat Grand Luxury Guest House · F-7/2 Islamabad</span><a href="../">See the current website</a></footer>
+</body>
+</html>

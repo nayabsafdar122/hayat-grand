@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hayat Grand Journal · Issue 01</title>
+<meta name="description" content="Hayat Grand Journal, Issue 01: the Islamabad issue. Five rooms, seven cuisines, twenty-four hours.">
+<style>
+/* VOICE: a confident fashion-magazine editor: short lines, big claims backed by facts
+   IDEA: the hotel published as a printed magazine issue, page by page
+   PICTURE: a cover with a giant masthead over a room photograph; spreads, pull quotes, a photo essay that slides sideways
+   COLOUR and TYPE: newsprint #F1EEE8, ink #0E0E0E, Hayat red #B3122E; Bodoni Moda for display, Inter Tight for text
+   LAYOUT: cover > contents > letter > rooms list + feature spread > by the numbers > room service > photo essay > reviews > subscribe coupon > colophon */
+@font-face{font-family:"Bodoni Moda";font-weight:400;font-display:swap;src:url(../assets/fonts/bodoni-moda-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:400;font-style:italic;font-display:swap;src:url(../assets/fonts/bodoni-moda-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:500;font-display:swap;src:url(../assets/fonts/bodoni-moda-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:500;font-style:italic;font-display:swap;src:url(../assets/fonts/bodoni-moda-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:700;font-display:swap;src:url(../assets/fonts/bodoni-moda-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-weight:700;font-style:italic;font-display:swap;src:url(../assets/fonts/bodoni-moda-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:400;font-display:swap;src:url(../assets/fonts/inter-tight-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:500;font-display:swap;src:url(../assets/fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-weight:600;font-display:swap;src:url(../assets/fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+:root{--np:#F1EEE8;--ink:#0E0E0E;--red:#B3122E;--grey:#6B6762;--rule:#0E0E0E;--ease:cubic-bezier(.19,1,.22,1)}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{overflow-x:clip}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--np);color:var(--ink);font:400 16.5px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;line-height:.95;letter-spacing:-.02em}
+.it{font-style:italic}
+.kick{font:600 11px "Inter Tight",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.red{color:var(--red)}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,18px)}
+.page{position:relative;border-top:2px solid var(--rule);padding:clamp(60px,8vw,110px) 0}
+.folio{display:flex;justify-content:space-between;gap:16px;padding:12px 0 0;font:600 10.5px "Inter Tight",sans-serif;letter-spacing:.2em;text-transform:uppercase;position:absolute;left:max(4vw,18px);right:max(4vw,18px);top:0}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 26px;background:var(--ink);color:var(--np);border:0;font:600 12px "Inter Tight",sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .4s}
+.btn:hover,.btn:focus-visible{background:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.l{display:block;overflow:hidden;padding-bottom:.04em}.l>span{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:40;background:rgba(241,238,232,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ink);transform:translateY(-100%);transition:transform .6s var(--ease)}
+.top.show{transform:none}
+.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:52px;gap:16px}
+.top b{font:700 20px "Bodoni Moda",serif;letter-spacing:-.01em}
+.top .mid{font:600 10.5px "Inter Tight",sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.top .r{justify-self:end;display:flex;align-items:center;gap:20px;font:600 11px "Inter Tight",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.top .pg{font-variant-numeric:tabular-nums}
+.top .r a{border-bottom:1px solid var(--red);color:var(--red)}
+@media(max-width:700px){.top .mid{display:none}.top .wrap{grid-template-columns:1fr auto}}
+.ticker{background:var(--red);color:var(--np);overflow:hidden;white-space:nowrap;border-top:1px solid var(--ink)}
+.ticker .tr{display:inline-flex;animation:tk 36s linear infinite;padding:8px 0}
+.ticker span{font:600 11px "Inter Tight",sans-serif;letter-spacing:.2em;text-transform:uppercase;padding-right:44px}
+@keyframes tk{to{transform:translateX(-50%)}}
+</style>
+<div class="top" id="top"><div class="wrap"><b>Hayat Grand</b><span class="mid">The Journal · Issue 01 · The Islamabad Issue</span><span class="r"><span class="pg" id="pg">p. 01 / 10</span><a href="#subscribe">Book</a></span></div>
+<div class="ticker" aria-hidden="true"><div class="tr" id="tk"><span>Open 24 hours</span><span>F-7/2 Islamabad</span><span>Breakfast included</span><span>Seven cuisines</span><span>From PKR 7,500 a night</span><span>Doctor on call</span><span>Same-day laundry</span><span>Car hire &amp; Murree tours</span></div></div></div>
+
+<!-- COVER -->
+<style>
+#cover{position:relative;height:100svh;min-height:680px;overflow:hidden;color:#fff;background:#111}
+#cover .ph{position:absolute;inset:0}
+#cover .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.15)}
+#cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 60%,rgba(0,0,0,.55))}
+.mast{position:absolute;left:0;right:0;top:clamp(14px,2vw,26px);z-index:3;padding:0 max(2vw,10px)}
+.mast svg{display:block;width:100%;height:auto}
+.mast text{font:700 100px "Bodoni Moda",serif;fill:#fff;letter-spacing:-3px}
+.issue{position:absolute;left:max(2.4vw,12px);right:max(2.4vw,12px);top:calc(clamp(14px,2vw,26px) + 12.6vw);z-index:3;display:flex;justify-content:space-between;font:600 11px "Inter Tight",sans-serif;letter-spacing:.24em;text-transform:uppercase;border-top:1px solid rgba(255,255,255,.7);padding-top:8px}
+.lines{position:absolute;left:max(4vw,18px);bottom:clamp(40px,8vh,90px);z-index:3;display:grid;gap:22px;max-width:520px}
+.lines .big{font:500 clamp(40px,5.4vw,84px)/.92 "Bodoni Moda",serif;letter-spacing:-.03em}
+.lines .big em{color:#FFD7DD}
+.lines p{font:500 clamp(14px,1.2vw,17px)/1.35 "Inter Tight",sans-serif;max-width:32ch}
+.lines p b{display:block;font:700 11px "Inter Tight",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#FFD7DD;margin-bottom:2px}
+.side{position:absolute;right:max(4vw,18px);top:42%;z-index:3;display:grid;gap:22px;text-align:right;max-width:260px}
+.side div{font:italic 500 clamp(20px,1.8vw,28px)/1.05 "Bodoni Moda",serif}
+.side div small{display:block;font:600 10.5px "Inter Tight",sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.sticker{position:absolute;right:max(5vw,20px);bottom:clamp(140px,22vh,220px);z-index:4;width:clamp(110px,10vw,150px);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;text-align:center;transform:rotate(-12deg);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sticker span{font:600 10px "Inter Tight",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.sticker b{display:block;font:700 clamp(22px,2.2vw,32px)/1 "Bodoni Moda",serif;margin:2px 0}
+.barcode{position:absolute;right:max(4vw,18px);bottom:clamp(30px,5vh,50px);z-index:3;background:#fff;color:#000;padding:8px 10px 6px;display:grid;gap:2px;font:600 9px "Inter Tight",sans-serif;letter-spacing:.2em}
+.barcode svg{width:120px;height:38px}
+@media(max-width:760px){.side,.barcode{display:none}.issue{font-size:9px;letter-spacing:.14em}.issue{top:calc(14px + 13vw)}.sticker{bottom:auto;top:32%}}
+</style>
+<section id="cover" data-page="01" aria-label="Cover">
+  <div class="ph"><img id="coverImg" src="../assets/img/g4.webp" alt="Double room with a sculpted black and gold headboard"></div>
+  <div class="mast" aria-hidden="true"><svg viewBox="0 0 1000 118" id="mast"><text x="500" y="98" text-anchor="middle" textLength="992" lengthAdjust="spacingAndGlyphs">HAYAT GRAND</text></svg></div>
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Hayat Grand Journal, Issue 01</h1>
+  <div class="issue"><span>The Journal</span><span>Issue 01 · Winter 2026</span><span>Islamabad</span></div>
+  <div class="side"><div>Five rooms<small>you’ll want to stay in</small></div><div>No closing time<small>the 24-hour house</small></div><div>Seven cuisines<small>one kitchen</small></div></div>
+  <div class="lines">
+    <div class="big">The <em>Islamabad</em><br>Issue</div>
+    <p><b>Exclusive</b>Inside F-7’s boutique guest house, where breakfast is free and the lights never go out.</p>
+  </div>
+  <div class="sticker"><div><span>From</span><b>7,500</b><span>PKR / night</span></div></div>
+  <div class="barcode" aria-hidden="true"><svg viewBox="0 0 120 38" id="bars"></svg><span>ISSUE 01 · HG-ISB</span></div>
+</section>
+
+<!-- CONTENTS -->
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px)}
+.ct h2{font-size:clamp(70px,11vw,170px);font-style:italic}
+.toc{list-style:none;padding:0;margin-top:30px;border-top:1px solid var(--ink)}
+.toc a{display:grid;grid-template-columns:90px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--ink);transition:padding .5s var(--ease),color .3s}
+.toc a:hover{padding-left:14px;color:var(--red)}
+.toc b{font:500 44px/1 "Bodoni Moda",serif}
+.toc span{font:500 22px "Bodoni Moda",serif}
+.toc small{font:600 11px "Inter Tight",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.ct figure{position:relative}
+.ct figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cap{display:block;margin-top:10px;font:500 12px/1.5 "Inter Tight",sans-serif;color:var(--grey)}
+.cap b{color:var(--ink);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:10.5px;margin-right:6px}
+@media(max-width:860px){.ct{grid-template-columns:1fr}.toc a{grid-template-columns:64px 1fr}.toc small{display:none}}
+</style>
+<section class="page" id="contents" data-page="02">
+  <div class="folio"><span>Contents</span><span>02</span></div>
+  <div class="wrap ct">
+    <div>
+      <h2><span class="l"><span>Contents</span></span></h2>
+      <ol class="toc">
+        <li><a href="#letter"><b>03</b><span>A letter from the house</span><small>Welcome</small></a></li>
+        <li><a href="#rooms"><b>04</b><span>The rooms</span><small>Five ways to stay</small></a></li>
+        <li><a href="#numbers"><b>06</b><span>By the numbers</span><small>Facts</small></a></li>
+        <li><a href="#service"><b>07</b><span>Room service</span><small>The kitchen</small></a></li>
+        <li><a href="#essay"><b>08</b><span>Photo essay: Interiors</span><small>Portfolio</small></a></li>
+        <li><a href="#reviews"><b>09</b><span>What guests say</span><small>Reviews</small></a></li>
+        <li><a href="#subscribe"><b>10</b><span>Subscribe to a stay</span><small>Book</small></a></li>
+      </ol>
+    </div>
+    <figure class="clip"><img src="../assets/img/g1.webp" alt="Twin room with an emerald velvet headboard" loading="lazy"><figcaption class="cap"><b>On the cover</b>The black-and-gold double. Inside: the emerald twin, photographed in F-7/2.</figcaption></figure>
+  </div>
+</section>
+
+<!-- LETTER -->
+<style>
+.lt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,80px)}
+.lt h2{font-size:clamp(44px,6vw,92px)}
+.lt h2 em{color:var(--red)}
+.cols{columns:2 280px;column-gap:40px;font-size:17px;line-height:1.65}
+.cols p+p{margin-top:14px}
+.cols p:first-child::first-letter{float:left;font:700 92px/.8 "Bodoni Moda",serif;margin:6px 10px 0 0;color:var(--red)}
+.sign{margin-top:28px;font:italic 500 26px "Bodoni Moda",serif}
+.sign small{display:block;font:600 11px "Inter Tight",sans-serif;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-top:4px}
+@media(max-width:860px){.lt{grid-template-columns:1fr}}
+</style>
+<section class="page" id="letter" data-page="03">
+  <div class="folio"><span>Letter from the house</span><span>03</span></div>
+  <div class="wrap lt">
+    <h2><span class="l"><span>Dear</span></span><span class="l"><span><em>guest,</em></span></span></h2>
+    <div>
+      <div class="cols up">
+        <p>Welcome to the first issue of our journal. Hayat Grand is a guest house in F-7/2, one of Islamabad’s most central sectors, and we built it around a simple idea: that luxury should be affordable, and that a good stay should never depend on what time you arrive.</p>
+        <p>So our reception never closes. The kitchen cooks seven cuisines at any hour. Breakfast is on us. A doctor is on call through the night, and the backup power means the lights stay on.</p>
+        <p>We are made for families, business travellers and short stays, with five kinds of room, from a quiet single to two rooms joined by a connecting door.</p>
+        <p>Turn the page and look around. When you are ready, the last page lets you book.</p>
+      </div>
+      <div class="sign up">With warm regards,<small>The Hayat Grand team · Islamabad</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<style>
+.rh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.rh h2{font-size:clamp(60px,10vw,160px)}
+.rh p{max-width:36ch;color:var(--grey)}
+.rlist{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,.9fr) auto;align-items:center;gap:20px;width:100%;padding:22px 0;border:0;border-bottom:1px solid var(--ink);background:none;text-align:left;cursor:pointer;position:relative;transition:color .3s}
+.row::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
+.row:hover,.row:focus-visible{color:var(--np)}
+.row:hover::before,.row:focus-visible::before{transform:scaleY(1)}
+.rlist{position:relative;isolation:isolate}
+.row .n{font:500 18px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.row h3{font-size:clamp(34px,4.6vw,72px);font-weight:400}
+.row h3 em{font-style:italic}
+.row .sp{font-size:14px;line-height:1.5;color:inherit;opacity:.75}
+.row .pr{font:500 clamp(18px,1.6vw,24px) "Bodoni Moda",serif;white-space:nowrap;padding-right:6px}
+.row .thumb{display:none}
+.float{position:fixed;left:0;top:0;z-index:30;width:min(300px,24vw);aspect-ratio:4/5;pointer-events:none;opacity:0;transform:scale(.8);transition:opacity .35s,transform .5s var(--ease);overflow:hidden}
+.float.on{opacity:1;transform:scale(1)}
+.float img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.row{grid-template-columns:44px minmax(0,1fr);gap:6px 14px}.row .sp,.row .pr{grid-column:2}.row .thumb{display:block;grid-column:1/-1;aspect-ratio:16/9;width:100%;object-fit:cover;margin-bottom:10px;order:-1}.float{display:none}}
+/* feature spread */
+.spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:clamp(70px,9vw,130px)}
+.spread .big{grid-column:1/8;grid-row:1/3;aspect-ratio:4/5}
+.spread .big img,.spread .small img{width:100%;height:100%;object-fit:cover}
+.spread .tx{grid-column:9/13;align-self:end}
+.spread .tx .kick{color:var(--red)}
+.spread .tx h3{font-size:clamp(40px,4.6vw,72px);margin:12px 0 16px}
+.spread .tx h3 em{font-style:italic}
+.spread .small{grid-column:9/13;aspect-ratio:16/11}
+.pull{grid-column:1/-1;font:italic 500 clamp(28px,4vw,58px)/1.1 "Bodoni Moda",serif;text-align:center;padding:40px 0 10px;max-width:22ch;margin:0 auto}
+.pull::before,.pull::after{color:var(--red)}
+.pull::before{content:"“"}.pull::after{content:"”"}
+@media(max-width:860px){.spread{grid-template-columns:1fr}.spread .big,.spread .tx,.spread .small{grid-column:auto;grid-row:auto}}
+</style>
+<section class="page" id="rooms" data-page="04">
+  <div class="folio"><span>The rooms</span><span>04–05</span></div>
+  <div class="wrap">
+    <div class="rh"><h2><span class="l"><span>The <em class="it">rooms</em></span></span></h2><p class="up">Five ways to stay. Every room has heating and air-conditioning, a satellite TV, a minibar and hot water around the clock. Prices per night, plus GST.</p></div>
+    <div class="rlist" id="rlist"></div>
+    <div class="spread">
+      <figure class="big clip"><img src="../assets/img/room-twin.webp" alt="Twin Double Bed room with an emerald diamond headboard" loading="lazy"></figure>
+      <div class="tx up"><span class="kick">Feature · Room 103</span><h3>The <em>emerald</em> twin</h3><p>Two double beds under a hand-finished emerald headboard. Room for a family, friends or colleagues, with a fridge, in-room entertainment and full access to dining.</p><p class="cap" style="margin-top:14px"><b>From</b>PKR 12,000 per night + GST</p></div>
+      <figure class="small clip"><img src="../assets/img/g2.webp" alt="Twin room with teal velvet headboards" loading="lazy"><figcaption class="cap"><b>Fig. 2</b>Teal velvet, another twin.</figcaption></figure>
+      <blockquote class="pull up">Double the comfort, in a roomy, stylish space.</blockquote>
+    </div>
+  </div>
+</section>
+<div class="float" id="float" aria-hidden="true"><img src="" alt=""></div>
+
+<!-- NUMBERS -->
+<style>
+#numbers{background:var(--ink);color:var(--np);border-top:0}
+#numbers .folio{color:var(--np)}
+.nh{font-size:clamp(56px,9vw,140px);margin-bottom:50px}
+.nh em{color:#FF5A73;font-style:italic}
+.ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(241,238,232,.4)}
+.ngrid div{padding:28px 20px 30px 0;border-bottom:1px solid rgba(241,238,232,.4)}
+.ngrid div:not(:nth-child(4n+1)){padding-left:20px;border-left:1px solid rgba(241,238,232,.4)}
+.ngrid b{display:block;font:500 clamp(56px,7vw,112px)/1 "Bodoni Moda",serif;letter-spacing:-.03em}
+.ngrid b.r{color:#FF5A73}
+.ngrid span{display:block;margin-top:10px;font:500 13px/1.4 "Inter Tight",sans-serif;letter-spacing:.06em;color:#C9C4BC;max-width:22ch}
+@media(max-width:900px){.ngrid{grid-template-columns:1fr 1fr}.ngrid div:nth-child(odd){padding-left:0;border-left:0}.ngrid div:nth-child(even){padding-left:20px;border-left:1px solid rgba(241,238,232,.4)}}
+</style>
+<section class="page" id="numbers" data-page="06">
+  <div class="folio"><span>By the numbers</span><span>06</span></div>
+  <div class="wrap">
+    <h2 class="nh"><span class="l"><span>By the <em>numbers</em></span></span></h2>
+    <div class="ngrid">
+      <div><b class="r" data-n="24">24</b><span>Hours a day the reception is open</span></div>
+      <div><b data-n="7">7</b><span>Cuisines from one kitchen</span></div>
+      <div><b data-n="5">5</b><span>Room types, single to interconnected</span></div>
+      <div><b data-n="45">45</b><span>Guests our conference room can seat</span></div>
+      <div><b>10:00</b><span>Laundry cut-off for same-day return</span></div>
+      <div><b class="r" data-n="100" data-s="%">100%</b><span>Of Facebook reviewers recommend us</span></div>
+      <div><b data-n="0">0</b><span>Rupees for breakfast: it’s included</span></div>
+      <div><b data-n="2">2</b><span>Backup systems: UPS and generator</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOM SERVICE -->
+<style>
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.sv h2{font-size:clamp(50px,7vw,110px)}
+.cuis{font:italic 400 clamp(30px,3.8vw,58px)/1.15 "Bodoni Moda",serif;margin-top:24px}
+.cuis span{display:inline}
+.cuis span:not(:last-child)::after{content:" / ";color:var(--red);font-style:normal}
+.svl{border-top:2px solid var(--ink)}
+.svl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid var(--ink)}
+.svl b{font:500 21px "Bodoni Moda",serif}
+.svl span{font-size:14px;color:var(--grey);text-align:right}
+@media(max-width:860px){.sv{grid-template-columns:1fr}}
+</style>
+<section class="page" id="service" data-page="07">
+  <div class="folio"><span>Room service</span><span>07</span></div>
+  <div class="wrap sv">
+    <div><h2><span class="l"><span>Room</span></span><span class="l"><span><em class="it red">service</em></span></span></h2><div class="cuis up"><span>Pakistani</span><span>Continental</span><span>Italian</span><span>Turkish</span><span>Afghani</span><span>Thai</span><span>Chinese</span></div></div>
+    <div class="svl up">
+      <div><b>Breakfast</b><span>Complimentary</span></div>
+      <div><b>Room service</b><span>24 hours</span></div>
+      <div><b>Laundry &amp; dry cleaning</b><span>Same day before 10:00</span></div>
+      <div><b>Car hire &amp; tours</b><span>Islamabad · Murree</span></div>
+      <div><b>Doctor on call</b><span>24/7</span></div>
+      <div><b>Conference room</b><span>35–45 guests, catered</span></div>
+      <div><b>Wi-Fi</b><span>Free, high-speed</span></div>
+      <div><b>Fax &amp; NWD</b><span>On request</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO ESSAY -->
+<style>
+#essay{padding:0;overflow:hidden}
+#essay .folio{z-index:2}
+.ess{height:100svh;display:flex;align-items:center}
+.etrack{display:flex;gap:28px;padding:0 max(4vw,18px);align-items:center;will-change:transform}
+.eintro{flex:0 0 min(440px,80vw)}
+.eintro h2{font-size:clamp(60px,8vw,130px)}
+.eintro p{margin-top:20px;color:var(--grey);max-width:32ch}
+.efig{flex:0 0 auto;margin:0}
+.efig button{display:block;border:0;padding:0;background:#ddd;cursor:zoom-in;overflow:hidden}
+.efig img{height:min(62svh,600px);width:auto;aspect-ratio:var(--ar);object-fit:cover;transition:transform 1.2s var(--ease)}
+.efig button:hover img{transform:scale(1.04)}
+.efig:nth-child(odd){align-self:flex-end;margin-bottom:6vh}
+.efig:nth-child(even){align-self:flex-start;margin-top:10vh}
+@media(max-width:860px){.ess{height:auto;padding:80px 0}.etrack{flex-direction:column;align-items:stretch}.efig:nth-child(n){align-self:auto;margin:0}.efig img{height:auto;width:100%}}
+</style>
+<section class="page" id="essay" data-page="08">
+  <div class="folio"><span>Photo essay</span><span>08</span></div>
+  <div class="ess"><div class="etrack" id="etrack"><div class="eintro"><span class="kick red">Portfolio</span><h2>Inte<em class="it">riors</em></h2><p>Velvet, marble, leather and brass: a walk through the rooms of Hayat Grand, photographed in F-7/2.</p></div></div></div>
+</section>
+
+<!-- REVIEWS -->
+<style>
+#reviews{text-align:center}
+#reviews .big{font:500 clamp(140px,26vw,400px)/.8 "Bodoni Moda",serif;color:var(--red);letter-spacing:-.05em}
+#reviews p{font:italic 500 clamp(26px,3vw,44px)/1.2 "Bodoni Moda",serif;max-width:24ch;margin:20px auto 30px}
+</style>
+<section class="page" id="reviews" data-page="09">
+  <div class="folio"><span>What guests say</span><span>09</span></div>
+  <div class="wrap"><div class="big"><span data-n="100">100</span>%</div><p class="up">of guests who reviewed us on Facebook recommend Hayat Grand. All twenty of them.</p><a class="btn up" href="https://www.facebook.com/HGrandGuestHouse/reviews" target="_blank" rel="noopener">Read the reviews →</a></div>
+</section>
+
+<!-- SUBSCRIBE -->
+<style>
+.sb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.sb h2{font-size:clamp(54px,8vw,124px)}
+.sb h2 em{color:var(--red)}
+.coupon{position:relative;border:2px dashed var(--ink);padding:clamp(24px,3.6vw,44px);background:#FAF8F4}
+.coupon .sc{position:absolute;top:-15px;left:30px;background:var(--np);padding:0 8px;font-size:20px}
+.coupon .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:22px;flex-wrap:wrap}
+.coupon .hd b{font:700 26px "Bodoni Moda",serif}
+.coupon form{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.coupon label{display:grid;gap:4px}.coupon label.full{grid-column:1/-1}
+.coupon label span{font:600 10.5px "Inter Tight",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.coupon input,.coupon select{border:0;border-bottom:1px solid var(--ink);background:none;padding:6px 0;font:400 18px "Inter Tight",sans-serif;min-height:44px;width:100%;cursor:pointer}
+.coupon .btn{grid-column:1/-1;justify-content:center;min-height:56px}
+.coupon .out{grid-column:1/-1;display:none;gap:12px;border-top:1px solid var(--ink);padding-top:16px}
+.coupon .out.show{display:grid}
+.coupon .out .btn{background:#1FA855}
+@media(max-width:860px){.sb{grid-template-columns:1fr}}
+@media(max-width:480px){.coupon form{grid-template-columns:1fr}}
+.colophon{border-top:2px solid var(--ink);padding:30px 0 50px;font-size:13px;color:var(--grey)}
+.colophon .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+.colophon b{display:block;font:700 28px "Bodoni Moda",serif;color:var(--ink);margin-bottom:8px}
+.colophon a:hover{color:var(--red)}
+@media(max-width:760px){.colophon .wrap{grid-template-columns:1fr}}
+</style>
+<section class="page" id="subscribe" data-page="10">
+  <div class="folio"><span>Subscribe</span><span>10</span></div>
+  <div class="wrap sb">
+    <div><span class="kick red">Last page</span><h2><span class="l"><span>Subscribe</span></span><span class="l"><span>to a <em class="it">stay</em></span></span></h2><p class="up" style="margin-top:20px;max-width:36ch;color:var(--grey)">Fill in the coupon and your request goes straight to our reservations team on WhatsApp. They reply around the clock.</p></div>
+    <div class="coupon up">
+      <span class="sc" aria-hidden="true">✂</span>
+      <div class="hd"><b>Reservation coupon</b><span class="kick">Issue 01 · Hayat Grand</span></div>
+      <form id="cf">
+        <label class="full"><span>Name</span><input id="cName" autocomplete="name"></label>
+        <label><span>Check in</span><input type="date" id="cIn" required></label>
+        <label><span>Check out</span><input type="date" id="cOut" required></label>
+        <label><span>Guests</span><select id="cG"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 adults</option><option>5–6 guests</option></select></label>
+        <label><span>Room</span><select id="cR"></select></label>
+        <button class="btn" type="submit">Check availability →</button>
+        <div class="out" id="cOutBox" role="status"><span id="cSum"></span><a class="btn" id="cWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+      </form>
+    </div>
+  </div>
+</section>
+<footer class="colophon"><div class="wrap"><div><b>Hayat Grand</b>The Journal is published by Hayat Grand Luxury Guest House, House No. 10, Street No. 20, F-7/2, Islamabad 44210.</div><div><span class="kick">Contact</span><br><a href="tel:+923138016777">+92 313 8016777</a><br><a href="mailto:info@hayatgrand.com">info@hayatgrand.com</a></div><div><span class="kick">Follow</span><br><a href="https://www.facebook.com/HGrandGuestHouse" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/hayatgrandguest" target="_blank" rel="noopener">Instagram</a></div></div></footer>
+
+<!-- MODAL + LIGHTBOX -->
+<style>
+.ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(14,14,14,.86);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s .5s}
+.ov.open{opacity:1;visibility:visible;transition:opacity .5s var(--ease)}
+.md{width:min(1000px,100%);max-height:calc(100svh - 40px);overflow:auto;background:var(--np);display:grid;grid-template-columns:1.1fr 1fr;position:relative}
+.md img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.md .bd{padding:clamp(24px,3.6vw,44px)}
+.md h3{font-size:clamp(36px,4vw,56px);margin:10px 0 10px}
+.md .pr{font:500 22px "Bodoni Moda",serif;color:var(--red)}.md .pr span{font:400 13px "Inter Tight",sans-serif;color:var(--grey)}
+.md ul{list-style:none;padding:0;margin:16px 0 24px;border-top:1px solid var(--ink)}
+.md li{padding:8px 0;border-bottom:1px solid rgba(14,14,14,.2);font-size:14.5px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:var(--np);cursor:pointer;font-size:18px}
+#lb img{max-height:82svh;max-width:min(1100px,92vw);object-fit:contain}
+#lb .x{border-color:var(--np);background:none;color:var(--np)}
+#lb .cp{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--np);font:italic 500 20px "Bodoni Moda",serif}
+@media(max-width:760px){.md{grid-template-columns:1fr}.md img{min-height:0;aspect-ratio:16/10}}
+</style>
+<div class="ov" id="modal" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="md"><img id="mI" src="" alt=""><div class="bd"><span class="kick red" id="mNo"></span><h3 id="mT"></h3><div class="pr" id="mP"></div><p id="mD" style="margin-top:12px"></p><ul id="mF"></ul><a class="btn" id="mB" href="#subscribe">Book this room →</a></div><button class="x" id="mX" aria-label="Close">✕</button></div></div>
+<div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button class="x" id="lX" aria-label="Close">✕</button><img id="lI" src="" alt=""><div class="cp" id="lC"></div></div>
+
+<script src="../assets/js/gsap.min.js"></script>
+<script src="../assets/js/ScrollTrigger.min.js"></script>
+<script src="../assets/js/lenis.min.js"></script>
+<script src="../assets/js/hg.js"></script>
+<script>
+{
+  const {ROOMS, PHOTOS, fmt, esc, dates, booking} = HG;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasG = !!(window.gsap && window.ScrollTrigger);
+
+  // ---- content ----
+  const nameParts = n => { const w = n.split(' '); return w.length > 1 ? `${esc(w[0])} <em>${esc(w.slice(1).join(' '))}</em>` : `<em>${esc(n)}</em>`; };
+  $('#rlist').innerHTML = ROOMS.map((r, i) => `<button class="row" data-id="${r.id}" data-img="${r.img}" aria-label="${esc(r.name)}, from PKR ${fmt(r.price)} per night. View details"><img class="thumb" src="../assets/img/${r.img}.webp" alt="" loading="lazy"><span class="n">0${i + 1}</span><h3>${nameParts(r.name)}</h3><span class="sp">${esc(r.guests)} · ${esc(r.bed)}${r.size === 'Generous' ? '' : ' · ' + esc(r.size)}</span><span class="pr">PKR ${fmt(r.price)}</span></button>`).join('');
+  const ess = PHOTOS.slice(0, 9);
+  $('#etrack').insertAdjacentHTML('beforeend', ess.map(([f, a], i) => `<figure class="efig"><button data-i="${i}" aria-label="Open photo: ${esc(a)}"><img src="../assets/img/${f}.webp" alt="${esc(a)}" loading="lazy" style="--ar:${i % 3 === 1 ? '4/5' : '4/3'}"></button><figcaption class="cap"><b>Fig. ${i + 3}</b>${esc(a)}</figcaption></figure>`).join(''));
+  $('#cR').innerHTML = '<option value="">Any room</option>' + ROOMS.map(r => `<option value="${r.id}">${esc(r.name)}</option>`).join('');
+  // barcode
+  let bx = 0, bars = ''; const seq = [2, 1, 1, 3, 1, 2, 2, 1, 3, 1, 1, 2, 1, 3, 2, 1, 1, 2, 3, 1, 2, 1, 1, 3, 1, 2, 2, 1, 1, 2, 3, 1, 2];
+  seq.forEach((w, i) => { if (i % 2 === 0) bars += `<rect x="${bx}" y="0" width="${w * 1.3}" height="38" fill="#000"/>`; bx += w * 1.3 + .6; });
+  $('#bars').innerHTML = bars;
+  const tk = $('#tk'); tk.innerHTML += tk.innerHTML;
+
+  // ---- smooth scroll ----
+  let lenis = null;
+  if (!reduce && window.Lenis) { lenis = new Lenis({lerp: .09}); if (hasG) { lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); } else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } }
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault(); lenis ? lenis.scrollTo(t, {offset: -60, duration: 1.6}) : t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); });
+  const lock = on => { on ? lenis?.stop() : lenis?.start(); document.body.style.overflow = on ? 'hidden' : ''; };
+
+  // ---- top bar + page counter ----
+  const top = $('#top'), pg = $('#pg');
+  addEventListener('scroll', () => top.classList.toggle('show', scrollY > innerHeight * .7), {passive: true});
+  const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) pg.textContent = `p. ${e.target.dataset.page} / 10`; }), {rootMargin: '-45% 0px -50% 0px'});
+  $$('[data-page]').forEach(s => pio.observe(s));
+
+  // ---- hover image for rooms ----
+  const fl = $('#float'), fimg = fl.querySelector('img');
+  if (matchMedia('(pointer:fine)').matches && hasG && !reduce) {
+    const qx = gsap.quickTo(fl, 'x', {duration: .6, ease: 'power3'}), qy = gsap.quickTo(fl, 'y', {duration: .6, ease: 'power3'});
+    $('#rlist').addEventListener('pointermove', e => { qx(e.clientX + 30); qy(e.clientY - fl.offsetHeight / 2); });
+    $('#rlist').addEventListener('pointerover', e => { const r = e.target.closest('.row'); if (r) { fimg.src = `../assets/img/${r.dataset.img}.webp`; fl.classList.add('on'); } });
+    $('#rlist').addEventListener('pointerleave', () => fl.classList.remove('on'));
+  }
+
+  // ---- modal / lightbox ----
+  const modal = $('#modal'), lb = $('#lb'); let last = null;
+  $('#rlist').addEventListener('click', e => { const b = e.target.closest('.row'); if (!b) return; const r = ROOMS.find(x => x.id === b.dataset.id); last = b; fl.classList.remove('on');
+    $('#mI').src = `../assets/img/${r.img}.webp`; $('#mI').alt = r.name; $('#mNo').textContent = 'Room ' + r.no; $('#mT').innerHTML = nameParts(r.name); $('#mP').innerHTML = `PKR ${fmt(r.price)} <span>per night + GST</span>`; $('#mD').textContent = r.desc;
+    $('#mF').innerHTML = [r.guests, r.bed, r.size].concat(r.feat).map(s => `<li>${esc(s)}</li>`).join(''); $('#mB').dataset.id = r.id; modal.classList.add('open'); lock(true); $('#mX').focus(); });
+  const closeM = () => { modal.classList.remove('open'); lock(false); last?.focus(); };
+  $('#mX').onclick = closeM; modal.onclick = e => { if (e.target === modal) closeM(); };
+  $('#mB').addEventListener('click', () => { $('#cR').value = $('#mB').dataset.id; modal.classList.remove('open'); lock(false); });
+  $('#etrack').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; last = b; const [f, a] = ess[+b.dataset.i]; $('#lI').src = `../assets/img/${f}.webp`; $('#lI').alt = a; $('#lC').textContent = a; lb.classList.add('open'); lock(true); $('#lX').focus(); });
+  const closeL = () => { lb.classList.remove('open'); lock(false); last?.focus(); };
+  $('#lX').onclick = closeL; lb.onclick = e => { if (e.target === lb) closeL(); };
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (lb.classList.contains('open')) closeL(); else if (modal.classList.contains('open')) closeM(); } });
+
+  // ---- coupon ----
+  dates($('#cIn'), $('#cOut'));
+  $('#cf').addEventListener('submit', e => { e.preventDefault(); const b = booking({checkIn: $('#cIn').value, checkOut: $('#cOut').value, guests: $('#cG').value, roomId: $('#cR').value, name: $('#cName').value.trim()}); $('#cSum').textContent = b.summary; $('#cWa').href = b.url; $('#cOutBox').classList.add('show'); });
+
+  // ---- motion ----
+  if (hasG && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    const E = 'expo.out';
+    // cover
+    gsap.from('#mast text', {attr: {y: 230}, duration: 1.6, ease: E, delay: .15});
+    gsap.to('#coverImg', {scale: 1, duration: 2.4, ease: E});
+    gsap.from('.issue,.side>div,.lines>*,.barcode', {y: 30, opacity: 0, duration: 1.3, ease: E, stagger: .08, delay: .5});
+    gsap.from('.sticker', {scale: 0, rotation: -90, duration: 1.2, ease: 'back.out(1.6)', delay: 1.1});
+    gsap.to('#coverImg', {yPercent: 12, ease: 'none', scrollTrigger: {trigger: '#cover', start: 'top top', end: 'bottom top', scrub: true}});
+    // headings: lines rise
+    $$('.page .l>span').forEach(s => gsap.from(s, {yPercent: 110, duration: 1.4, ease: E, scrollTrigger: {trigger: s.parentElement, start: 'top 88%'}}));
+    $$('.up').forEach(el => gsap.from(el, {y: 40, opacity: 0, duration: 1.3, ease: E, scrollTrigger: {trigger: el, start: 'top 90%'}}));
+    $$('.clip').forEach(f => { gsap.fromTo(f, {clipPath: 'inset(0% 0% 100% 0%)'}, {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: {trigger: f, start: 'top 85%'}}); gsap.from(f.querySelector('img'), {scale: 1.25, duration: 2.2, ease: E, scrollTrigger: {trigger: f, start: 'top 85%'}}); });
+    gsap.from('.row', {y: 40, opacity: 0, duration: 1.1, ease: E, stagger: .08, scrollTrigger: {trigger: '#rlist', start: 'top 85%'}});
+    // numbers count up
+    $$('[data-n]').forEach(el => { const end = +el.dataset.n, suf = el.dataset.s || '', o = {v: 0}; gsap.to(o, {v: end, duration: 2, ease: 'power2.out', scrollTrigger: {trigger: el, start: 'top 90%'}, onUpdate: () => el.textContent = Math.round(o.v) + suf}); });
+    // photo essay slides sideways on wide screens
+    gsap.matchMedia().add('(min-width: 861px)', () => {
+      const tr = $('#etrack'); const dist = () => tr.scrollWidth - innerWidth;
+      gsap.to(tr, {x: () => -dist(), ease: 'none', scrollTrigger: {trigger: '#essay', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true}});
+    });
+    addEventListener('load', () => ScrollTrigger.refresh());
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  }
+}
+</script>
+</body>
+</html>
