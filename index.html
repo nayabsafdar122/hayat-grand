@@ -833,7 +833,7 @@ em{font-style:italic}
 
   // ---------- map (loads when near the screen) ----------
   const mapw = $('#mapw');
-  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const f = document.createElement('iframe'); f.title = 'Map showing Hayat Grand in F-7/2, Islamabad'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.src = 'https://www.google.com/maps?q=' + encodeURIComponent('House 10, Street 20, F-7/2, Islamabad, Pakistan') + '&z=15&output=embed'; mapw.prepend(f); }, {rootMargin: '400px'}).observe(mapw);
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const f = document.createElement('iframe'); f.title = 'Map showing Hayat Grand in F-7/2, Islamabad'; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.src = 'https://www.google.com/maps?q=' + encodeURIComponent('House 10, Street 20, F-7/2, Islamabad, Pakistan') + '&z=15&output=embed'; mapw.prepend(f); f.addEventListener('load', () => mapw.querySelector('.ph')?.remove()); }, {rootMargin: '400px'}).observe(mapw);
 
   // ---------- full booking ----------
   $('#bR').innerHTML = '<option value="">Any room</option>' + ROOMS.map(r => `<option value="${r.id}">${esc(r.name)} · PKR ${fmt(r.price)}</option>`).join('');
