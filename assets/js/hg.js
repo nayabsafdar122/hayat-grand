@@ -50,7 +50,15 @@ window.HG = (() => {
       'Nights': String(n), 'Guests': guests, 'Estimated total': r ? `PKR ${fmt(r.price * n)} + GST` : '—',
       'Notes': notes || '—', 'Sent from': source || 'Website', 'Sent at': new Date().toLocaleString('en-GB', {timeZone: 'Asia/Karachi'}) + ' (PKT)'
     };
-    const res = await fetch(`https://formsubmit.co/ajax/${HOTEL_EMAIL}`, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)});
+    const fields = Object.fromEntries(Object.entries(body).filter(([k]) => !k.startsWith('_')));
+    const timed = (url, opts, ms) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return fetch(url, {...opts, signal: c.signal}).finally(() => clearTimeout(t)); };
+    // 1) the site's own sender (Gmail, set up in Vercel)
+    try {
+      const r1 = await timed('/api/book', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({subject: body._subject, fields})}, 15000);
+      if (r1.ok) return true;
+    } catch (e) {}
+    // 2) backup: FormSubmit
+    const res = await timed(`https://formsubmit.co/ajax/${HOTEL_EMAIL}`, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)}, 15000);
     const j = await res.json().catch(() => ({}));
     if (!res.ok || String(j.success) !== 'true') throw new Error(j.message || 'Could not send');
     return true;
