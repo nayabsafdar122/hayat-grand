@@ -40,6 +40,7 @@ window.HG = (() => {
   // emails a booking request to the hotel through FormSubmit (formsubmit.co).
   // The first request sends an activation email to HOTEL_EMAIL; after it is confirmed, every request arrives as an email.
   const HOTEL_EMAIL = 'info@hayatgrand.com';
+  const WEB3FORMS_KEY = '41998f40-650d-4b22-963c-596be0b6edbf';
   const sendRequest = async ({checkIn, checkOut, guests, roomId, name, phone, email, notes, source}) => {
     const r = ROOMS.find(x => x.id === roomId), n = nights(checkIn, checkOut);
     const body = {
@@ -52,6 +53,12 @@ window.HG = (() => {
     };
     const fields = Object.fromEntries(Object.entries(body).filter(([k]) => !k.startsWith('_')));
     const timed = (url, opts, ms) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), ms); return fetch(url, {...opts, signal: c.signal}).finally(() => clearTimeout(t)); };
+    // 0) Web3Forms: emails the request to the inbox linked to this access key (the key is public by design)
+    try {
+      const r0 = await timed('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify({access_key: WEB3FORMS_KEY, subject: body._subject, from_name: 'Hayat Grand Website', ...(email ? {replyto: email} : {}), ...fields})}, 15000);
+      const j0 = await r0.json().catch(() => ({}));
+      if (r0.ok && j0.success) return true;
+    } catch (e) {}
     // 1) the site's own sender (Gmail, set up in Vercel)
     try {
       const r1 = await timed('/api/book', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({subject: body._subject, fields})}, 15000);
