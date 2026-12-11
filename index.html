@@ -191,7 +191,7 @@ em{font-style:italic}
           <label><span><svg class="ic"><use href="#i-cal"/></svg>Check out</span><input type="date" id="qOut" required></label>
           <label><span><svg class="ic"><use href="#i-user"/></svg>Guests</span><select id="qG"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 adults</option><option>5–6 guests</option></select></label>
         </div>
-        <button class="btn dark" type="submit">Check availability on WhatsApp<span class="ar"><svg class="ic"><use href="#i-arrow"/></svg></span></button>
+        <button class="btn dark" type="submit">Check availability<span class="ar"><svg class="ic"><use href="#i-arrow"/></svg></span></button>
       </form>
       <a class="mini glass dine" href="#why"><span class="th"><img src="assets/img/g12.webp" alt=""></span><span class="bd"><small>Dining</small><b>Seven cuisines</b><span>Room service, 24 hours</span></span><span class="go"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
     </div>
@@ -524,6 +524,9 @@ em{font-style:italic}
 .desk .btn{grid-column:1/-1;justify-content:center;min-height:54px;margin-top:4px}
 .desk .out{grid-column:1/-1;display:none;gap:12px;padding-top:14px;border-top:1px solid rgba(255,240,220,.15);font-size:14px}
 .desk .out.show{display:grid}
+.desk .out b{font:500 22px "Cormorant Garamond",serif;color:var(--gold2)}
+.desk .out b.err{color:#F2A08F}
+.desk button[disabled]{opacity:.6;cursor:wait}
 .desk .out a{justify-content:center;background:#25D366;color:#fff;padding:0 22px}
 @media(max-width:900px){.bk{grid-template-columns:1fr}}
 @media(max-width:480px){.desk form{grid-template-columns:1fr}}
@@ -552,15 +555,19 @@ em{font-style:italic}
       </div>
       <div class="desk dglass up">
         <h3>Check availability</h3>
-        <p>Rates from PKR 7,500 a night, breakfast included.</p>
+        <p>Your request goes straight to the hotel by email. Our team replies by phone or WhatsApp, day or night.</p>
         <form id="bf">
-          <label class="full"><span>Your name</span><input id="bName" autocomplete="name" placeholder="Full name"></label>
+          <label><span>Your name</span><input id="bName" autocomplete="name" placeholder="Full name" required></label>
+          <label><span>Phone / WhatsApp</span><input id="bPhone" type="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required pattern="[0-9+ ()-]{7,}"></label>
+          <label class="full"><span>Email (optional)</span><input id="bEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
           <label><span>Check in</span><input type="date" id="bIn" required></label>
           <label><span>Check out</span><input type="date" id="bOut" required></label>
           <label><span>Guests</span><select id="bG"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 adults</option><option>5–6 guests</option></select></label>
           <label><span>Room</span><select id="bR"></select></label>
-          <button class="btn gold" type="submit">Check availability</button>
-          <div class="out" id="bOutBox" role="status"><span id="bSum"></span><a class="btn" id="bWa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+          <label class="full"><span>Special requests (optional)</span><input id="bNotes" placeholder="Arrival time, extra bed, airport pickup…"></label>
+          <input type="text" name="_honey" id="bHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <button class="btn gold" type="submit" id="bSend">Send booking request</button>
+          <div class="out" id="bOutBox" role="status"><b id="bState"></b><span id="bSum"></span><a class="btn" id="bWa" href="#" target="_blank" rel="noopener">Also send on WhatsApp</a></div>
         </form>
       </div>
     </div>
@@ -725,7 +732,7 @@ em{font-style:italic}
 
   // ---------- quick booking (hero) ----------
   dates($('#qIn'), $('#qOut'));
-  $('#qb').addEventListener('submit', e => { e.preventDefault(); const b = booking({checkIn: $('#qIn').value, checkOut: $('#qOut').value, guests: $('#qG').value, roomId: '', name: ''}); window.open(b.url, '_blank', 'noopener'); });
+  $('#qb').addEventListener('submit', e => { e.preventDefault(); $('#bIn').value = $('#qIn').value; $('#bIn').dispatchEvent(new Event('change')); $('#bOut').value = $('#qOut').value; $('#bG').value = $('#qG').value; const t = $('#book'); lenis ? lenis.scrollTo(t, {offset: -12, duration: 1.6}) : t.scrollIntoView(); setTimeout(() => $('#bName').focus({preventScroll: true}), 1500); });
 
   // ---------- rooms coverflow ----------
   const ring = $('#ring'), cf = $('#cf');
@@ -838,7 +845,17 @@ em{font-style:italic}
   // ---------- full booking ----------
   $('#bR').innerHTML = '<option value="">Any room</option>' + ROOMS.map(r => `<option value="${r.id}">${esc(r.name)} · PKR ${fmt(r.price)}</option>`).join('');
   dates($('#bIn'), $('#bOut'));
-  $('#bf').addEventListener('submit', e => { e.preventDefault(); const b = booking({checkIn: $('#bIn').value, checkOut: $('#bOut').value, guests: $('#bG').value, roomId: $('#bR').value, name: $('#bName').value.trim()}); $('#bSum').textContent = b.summary; $('#bWa').href = b.url; $('#bOutBox').classList.add('show'); });
+  $('#bf').addEventListener('submit', async e => {
+    e.preventDefault(); if ($('#bHoney').value) return;
+    const d = {checkIn: $('#bIn').value, checkOut: $('#bOut').value, guests: $('#bG').value, roomId: $('#bR').value, name: $('#bName').value.trim(), phone: $('#bPhone').value.trim(), email: $('#bEmail').value.trim(), notes: $('#bNotes').value.trim(), source: 'Website booking form'};
+    const b = booking(d), btn = $('#bSend'), st = $('#bState');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    $('#bSum').textContent = b.summary; $('#bWa').href = b.url;
+    try { await HG.sendRequest(d); st.className = ''; st.textContent = 'Request sent to the hotel ✓'; $('#bSum').textContent = b.summary + '. We will contact you on ' + d.phone + ' shortly.'; btn.textContent = 'Sent ✓'; }
+    catch (err) { st.className = 'err'; st.textContent = 'We couldn’t send your request just now.'; $('#bSum').textContent = 'Please send it on WhatsApp instead, or call +92 313 8016777.'; btn.disabled = false; btn.textContent = 'Try again'; }
+    $('#bOutBox').classList.add('show');
+  });
+  $('#bf').addEventListener('input', () => { const btn = $('#bSend'); if (btn.textContent.startsWith('Sent')) { btn.disabled = false; btn.textContent = 'Send booking request'; } });
 
   // ---------- intro + scroll motion ----------
   if (!hasG || reduce) $('#home').classList.remove('intro');

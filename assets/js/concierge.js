@@ -25,7 +25,7 @@
   const roomCard = r => `<div class="card"><img src="assets/img/${r.img}.webp" alt="${esc(r.name)}"><div><b>${esc(r.name)}</b>PKR ${fmt(r.price)} per night + GST · breakfast included<br>${esc(r.guests)} · ${esc(r.bed)} · ${esc(r.size)}<br><span style="color:#7C7166">Best for: ${esc(BEST[r.id])}</span></div></div>${esc(r.desc)}`;
   const bookForm = (roomId = '') => {
     const id = 'bf' + Math.random().toString(36).slice(2, 7);
-    return `Let’s check availability. Pick your dates and I’ll prepare the message for our team:<form class="bf" id="${id}" data-bf><label>Check in<input type="date" name="in" required></label><label>Check out<input type="date" name="out" required></label><label>Guests<select name="g"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 adults</option><option>5–6 guests</option></select></label><label>Room<select name="r"><option value="">Any room</option>${ROOMS.map(r => `<option value="${r.id}"${r.id === roomId ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label><label class="full">Your name (optional)<input name="n" autocomplete="name"></label><button>Prepare my request</button></form>`;
+    return `Let’s check availability. Fill this in and I’ll send your request to the hotel:<form class="bf" id="${id}" data-bf><label>Check in<input type="date" name="in" required></label><label>Check out<input type="date" name="out" required></label><label>Guests<select name="g"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option><option>4 adults</option><option>5–6 guests</option></select></label><label>Room<select name="r"><option value="">Any room</option>${ROOMS.map(r => `<option value="${r.id}"${r.id === roomId ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label><label>Your name<input name="n" autocomplete="name" required></label><label>Phone / WhatsApp<input name="p" type="tel" autocomplete="tel" required pattern="[0-9+ ()-]{7,}" placeholder="03xx xxxxxxx"></label><button>Send my request</button></form>`;
   };
   const MAIN = ['Rooms & prices', 'Book a room', 'Location', 'Is breakfast included?', 'Family rooms', 'Talk to the team'];
 
@@ -58,12 +58,18 @@
   let pendingRoom = '';
   const book = (id = pendingRoom) => say(bookForm(id), ['Rooms & prices', 'Location', 'Talk to the team']).then(d => {
     const f = d.querySelector('[data-bf]'); dates(f.elements.in, f.elements.out);
-    f.addEventListener('submit', e => {
+    f.addEventListener('submit', async e => {
       e.preventDefault();
-      const b = booking({checkIn: f.elements.in.value, checkOut: f.elements.out.value, guests: f.elements.g.value, roomId: f.elements.r.value, name: f.elements.n.value.trim()});
+      const d = {checkIn: f.elements.in.value, checkOut: f.elements.out.value, guests: f.elements.g.value, roomId: f.elements.r.value, name: f.elements.n.value.trim(), phone: f.elements.p.value.trim(), source: 'Website chat assistant'};
+      const b = booking(d);
       [...f.elements].forEach(x => x.disabled = true);
       add('me', esc(b.summary));
-      say(`Perfect. Here’s your request:\n<b>${esc(b.summary)}</b>\nTap below to send it to our team. They’ll confirm availability and the final rate.<a class="wa-go" href="${b.url}" target="_blank" rel="noopener">Send on WhatsApp</a>`, ['Rooms & prices', 'Location', 'Talk to the team']);
+      try {
+        await HG.sendRequest(d);
+        say(`Done! ✅ Your request has been sent to the hotel:\n<b>${esc(b.summary)}</b>\nOur team will contact you on ${esc(d.phone)} to confirm availability and the final rate. If you’d like a faster reply, you can also send it on WhatsApp.<a class="wa-go" href="${b.url}" target="_blank" rel="noopener">Also send on WhatsApp</a>`, ['Rooms & prices', 'Location', 'Talk to the team']);
+      } catch (err) {
+        say(`Sorry, I couldn’t send that to the hotel just now. Please send it on WhatsApp instead, it only takes a tap:<a class="wa-go" href="${b.url}" target="_blank" rel="noopener">Send on WhatsApp</a>`, ['Talk to the team', 'Book a room']);
+      }
     });
   });
 

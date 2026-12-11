@@ -37,5 +37,23 @@ window.HG = (() => {
     const text = `Hello Hayat Grand, I would like to check availability.${name ? `\nName: ${name}` : ''}\nRoom: ${r ? r.name : 'Any room'}\nCheck-in: ${nice(checkIn)}\nCheck-out: ${nice(checkOut)} (${n} night${n > 1 ? 's' : ''})\nGuests: ${guests}`;
     return {summary, url: `https://wa.me/${WA}?text=${encodeURIComponent(text)}`};
   };
-  return {ROOMS, PHOTOS, WA, fmt, esc, iso, nice, dates, booking};
+  // emails a booking request to the hotel through FormSubmit (formsubmit.co).
+  // The first request sends an activation email to HOTEL_EMAIL; after it is confirmed, every request arrives as an email.
+  const HOTEL_EMAIL = 'info@hayatgrand.com';
+  const sendRequest = async ({checkIn, checkOut, guests, roomId, name, phone, email, notes, source}) => {
+    const r = ROOMS.find(x => x.id === roomId), n = nights(checkIn, checkOut);
+    const body = {
+      _subject: `New booking request: ${name || 'Guest'} · ${nice(checkIn)} → ${nice(checkOut)}`,
+      _template: 'table', _captcha: 'false', ...(email ? {_replyto: email} : {}),
+      'Guest name': name || '(not given)', 'Phone / WhatsApp': phone || '(not given)', 'Email': email || '(not given)',
+      'Room': r ? `${r.name} (Room ${r.no})` : 'Any room', 'Check-in': nice(checkIn), 'Check-out': nice(checkOut),
+      'Nights': String(n), 'Guests': guests, 'Estimated total': r ? `PKR ${fmt(r.price * n)} + GST` : '—',
+      'Notes': notes || '—', 'Sent from': source || 'Website', 'Sent at': new Date().toLocaleString('en-GB', {timeZone: 'Asia/Karachi'}) + ' (PKT)'
+    };
+    const res = await fetch(`https://formsubmit.co/ajax/${HOTEL_EMAIL}`, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body)});
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || String(j.success) !== 'true') throw new Error(j.message || 'Could not send');
+    return true;
+  };
+  return {ROOMS, PHOTOS, WA, HOTEL_EMAIL, fmt, esc, iso, nice, dates, booking, sendRequest};
 })();
