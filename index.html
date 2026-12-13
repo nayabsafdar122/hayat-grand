@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hayat Grand Guest House in F-7 Islamabad | Luxury Rooms from PKR 7,500</title>
-<meta name="description" content="Hayat Grand Luxury Guest House in F-7/2, Islamabad. Five room types from PKR 7,500 a night, breakfast included, reception open 24 hours. Book direct on WhatsApp.">
+<meta name="description" content="Hayat Grand Luxury Guest House in F-7/2, Islamabad: family rooms from PKR 7,500 with breakfast, marriage hall for weddings and events, conference room for 35–45 guests, and rent a car with drivers. Reception open 24 hours.">
+<meta name="keywords" content="guest house in Islamabad, family rooms in Islamabad, guest house F-7 Islamabad, marriage hall Islamabad, rent a car Islamabad, conference room Islamabad, hotel near Blue Area, Murree tours">
 <link rel="canonical" href="https://hayat-grand.vercel.app/">
 <meta property="og:title" content="Hayat Grand Guest House, F-7/2 Islamabad">
 <meta property="og:description" content="Luxury rooms from PKR 7,500 a night, breakfast included, reception open 24 hours.">
 <meta property="og:image" content="https://hayat-grand.vercel.app/assets/video/hero.jpg">
 <meta property="og:type" content="website">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Hayat Grand Luxury Guest House","url":"https://hayat-grand.vercel.app/","telephone":"+92 313 8016777","email":"info@hayatgrand.com","image":"https://hayat-grand.vercel.app/assets/video/hero.jpg","priceRange":"PKR 7,500 – 16,000","address":{"@type":"PostalAddress","streetAddress":"House No. 10, Street No. 20, F-7/2","addressLocality":"Islamabad","postalCode":"44210","addressCountry":"PK"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free breakfast","value":true},{"@type":"LocationFeatureSpecification","name":"Free Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"24-hour front desk","value":true},{"@type":"LocationFeatureSpecification","name":"Room service","value":true},{"@type":"LocationFeatureSpecification","name":"Laundry service","value":true}],"sameAs":["https://www.facebook.com/HGrandGuestHouse","https://www.instagram.com/hayatgrandguest"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Hayat Grand Luxury Guest House","url":"https://hayat-grand.vercel.app/","telephone":"+92 313 8016777","email":"info@hayatgrand.com","image":"https://hayat-grand.vercel.app/assets/video/hero.jpg","description":"Luxury guest house in F-7/2 Islamabad with family rooms, a marriage hall, a conference room and rent a car service.","priceRange":"PKR 7,500 – 16,000","address":{"@type":"PostalAddress","streetAddress":"House No. 10, Street No. 20, F-7/2","addressLocality":"Islamabad","postalCode":"44210","addressCountry":"PK"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free breakfast","value":true},{"@type":"LocationFeatureSpecification","name":"Free Wi-Fi","value":true},{"@type":"LocationFeatureSpecification","name":"24-hour front desk","value":true},{"@type":"LocationFeatureSpecification","name":"Room service","value":true},{"@type":"LocationFeatureSpecification","name":"Laundry service","value":true}],"sameAs":["https://www.facebook.com/HGrandGuestHouse","https://www.instagram.com/hayatgrandguest"]}</script>
 <meta name="theme-color" content="#EDE4D8">
 <link rel="icon" href="assets/img/crest.png">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -91,12 +92,11 @@ em{font-style:italic}
 .topbar a:hover{color:var(--gold2)}
 @media(max-width:900px){.topbar .mid,.topbar .addr2{display:none}.topbar .wrap{justify-content:center}}
 #home{padding:12px;height:calc(100svh - 38px);min-height:700px}
-.frame{position:relative;height:100%;border-radius:var(--r);overflow:hidden;isolation:isolate;background:#cbbfae}
-.frame .media{position:absolute;inset:0;z-index:-2}
-.frame .media video,.frame .media img{width:100%;height:100%;object-fit:cover}
-.frame .media video{animation:kb 30s ease-in-out infinite alternate}
+.frame{position:relative;height:calc(100% - 84px);border-radius:var(--r);isolation:isolate;background:#cbbfae}
+.frame .media{position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden}
+.frame .media video,.frame .media img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 @keyframes kb{to{transform:scale(1.08)}}
-.frame::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(246,239,229,.94) 0%,rgba(246,239,229,.78) 30%,rgba(246,239,229,.1) 58%,transparent 70%),linear-gradient(0deg,rgba(30,22,14,.35),transparent 30%)}
+.frame::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 66% 82% at 0% 0%,rgba(246,239,229,.97) 0%,rgba(246,239,229,.9) 48%,rgba(246,239,229,.4) 75%,rgba(246,239,229,0) 100%)}
 .top{position:absolute;top:18px;left:22px;right:18px;display:flex;align-items:center;gap:14px;z-index:5}
 .logo{display:flex;align-items:center;gap:12px;margin-right:auto}
 .logo img{width:40px;height:40px;object-fit:contain}
@@ -114,14 +114,14 @@ em{font-style:italic}
 .rail a.on{background:var(--ink);color:var(--cream)}
 .rail a span{position:absolute;left:52px;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--cream);font:500 11px Montserrat;white-space:nowrap;opacity:0;transform:translateX(-6px);pointer-events:none;transition:opacity .3s,transform .4s var(--ease)}
 .rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
-.hero-tx{position:absolute;left:clamp(96px,9vw,150px);top:clamp(110px,17svh,170px);max-width:620px;z-index:3}
-.hero-tx h1{font-size:clamp(46px,5.8vw,92px);line-height:.98;color:var(--ink)}
+.hero-tx{position:absolute;left:clamp(96px,9vw,150px);top:clamp(96px,13svh,140px);max-width:560px;z-index:3}
+.hero-tx h1{font-size:clamp(42px,4.8vw,76px);line-height:.98;color:var(--ink)}
 .hero-tx h1 em{color:#9C7A3C;font-weight:400}
 .hero-tx p{margin:18px 0 26px;font-size:clamp(15px,1.15vw,17px);color:var(--ink2);max-width:38ch}
 .hero-tx .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .hero-tx .tags span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font:500 12px Montserrat;color:var(--ink2)}
 .hero-tx .tags .ic{width:15px;height:15px;color:#9C7A3C}
-.dock{position:absolute;left:18px;right:18px;bottom:18px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:end}
+.dock{position:absolute;left:18px;right:18px;bottom:-72px;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:end}
 .mini{display:flex;align-items:center;gap:14px;padding:10px;border-radius:22px;min-height:112px;cursor:pointer;text-align:left;width:100%;transition:transform .6s var(--ease)}
 .mini:hover{transform:translateY(-4px)}
 .mini .th{width:118px;height:90px;border-radius:15px;overflow:hidden;flex:none;position:relative}
@@ -143,11 +143,13 @@ em{font-style:italic}
 @media(max-width:1100px){.tabs{display:none}.dock{grid-template-columns:1fr 1.4fr}.dock .dine{display:none}}
 @media(max-width:760px){
   #home{height:auto;min-height:100svh;padding:8px}
-  .frame{min-height:calc(100svh - 16px);display:flex;flex-direction:column;justify-content:flex-end;padding:90px 12px 12px;gap:14px}
-  .frame::before{background:linear-gradient(180deg,rgba(246,239,229,.95) 0%,rgba(246,239,229,.8) 42%,rgba(246,239,229,.05) 70%),linear-gradient(0deg,rgba(30,22,14,.4),transparent 35%)}
+  .frame{height:auto;min-height:0;display:flex;flex-direction:column;padding:84px 12px 12px;gap:16px;background:#F3ECE2}
+  .frame .media{position:relative;inset:auto;order:2;aspect-ratio:16/10;border-radius:20px;z-index:0}
+  .frame::before{display:none}
+  .dock{order:3}
   .top{left:14px;right:12px;top:12px}.logo b{font-size:22px}.logo span{display:none}.top .call{display:none}.top .btn .t{display:none}.top .btn{padding:0 6px 0 6px}.menu{display:grid}
   .rail{display:none}
-  .hero-tx{position:static;margin:0 4px auto}
+  .hero-tx{position:static;margin:0 4px;order:1}
   .hero-tx .tags{display:none}
   .dock{position:static;grid-template-columns:1fr}.dock .room{display:none}
   .qb .f{grid-template-columns:1fr 1fr}.qb label:nth-child(3){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}
@@ -161,10 +163,10 @@ em{font-style:italic}
 <div class="topbar"><div class="wrap"><span class="addr2"><svg class="ic"><use href="#i-pin"/></svg>House No. 10, Street No. 20, F-7/2, Islamabad</span><span class="mid"><span><svg class="ic"><use href="#i-clock"/></svg>Reception open 24 hours</span><span><svg class="ic"><use href="#i-gem"/></svg>Book direct, no agent fees</span></span><a href="tel:+923138016777"><svg class="ic"><use href="#i-phone"/></svg>Call / WhatsApp +92 313 8016777</a></div></div>
 <header id="home" class="intro">
   <div class="frame">
-    <div class="media" aria-hidden="true"><video id="heroV" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero.jpg"><source src="assets/video/hero.mp4" type="video/mp4"></video></div>
+    <div class="media" aria-hidden="true"><video id="heroV" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero2.jpg"><source src="assets/video/hero2.mp4" type="video/mp4"></video></div>
     <div class="top">
       <a class="logo" href="#home" aria-label="Hayat Grand, home"><img src="assets/img/crest.png" alt=""><span></span><b>Hayat Grand</b></a>
-      <nav class="tabs glass" aria-label="Main"><a href="#home" class="on">Stay</a><a href="#rooms">Rooms</a><a href="#rates">Rates</a><a href="#amenities">Services</a><a href="#location">Location</a><a href="#faq">FAQ</a></nav>
+      <nav class="tabs glass" aria-label="Main"><a href="#home" class="on">Stay</a><a href="#about">About</a><a href="#rates">Rooms</a><a href="#amenities">Services</a><a href="#location">Location</a><a href="blog/">Blog</a></nav>
       <a class="icbtn glass call" href="tel:+923138016777" aria-label="Call +92 313 8016777"><svg class="ic"><use href="#i-phone"/></svg></a>
       <a class="btn dark" href="#book"><span class="t">Book your stay</span><span class="ar"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
       <button class="icbtn glass menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -197,7 +199,57 @@ em{font-style:italic}
     </div>
   </div>
 </header>
-<div class="drawer glass" id="drawer"><a href="#rooms"><svg class="ic"><use href="#i-bed"/></svg>Rooms</a><a href="#why"><svg class="ic"><use href="#i-gem"/></svg>Why stay</a><a href="#amenities"><svg class="ic"><use href="#i-bell"/></svg>Services</a><a href="#rates"><svg class="ic"><use href="#i-gem"/></svg>Rooms &amp; rates</a><a href="#gallery"><svg class="ic"><use href="#i-globe"/></svg>Gallery</a><a href="#location"><svg class="ic"><use href="#i-pin"/></svg>Location</a><a href="#faq"><svg class="ic"><use href="#i-bell"/></svg>FAQ</a><a href="#" data-open-chat><svg class="ic"><use href="#i-mail"/></svg>Chat with us</a><a href="#book"><svg class="ic"><use href="#i-cal"/></svg>Reserve</a><a href="tel:+923138016777"><svg class="ic"><use href="#i-phone"/></svg>+92 313 8016777</a></div>
+<div class="drawer glass" id="drawer"><a href="#about"><svg class="ic"><use href="#i-home"/></svg>About</a><a href="blog/"><svg class="ic"><use href="#i-mail"/></svg>Blog</a><a href="#rooms"><svg class="ic"><use href="#i-bed"/></svg>Rooms</a><a href="#why"><svg class="ic"><use href="#i-gem"/></svg>Why stay</a><a href="#amenities"><svg class="ic"><use href="#i-bell"/></svg>Services</a><a href="#rates"><svg class="ic"><use href="#i-gem"/></svg>Rooms &amp; rates</a><a href="#gallery"><svg class="ic"><use href="#i-globe"/></svg>Gallery</a><a href="#location"><svg class="ic"><use href="#i-pin"/></svg>Location</a><a href="#faq"><svg class="ic"><use href="#i-bell"/></svg>FAQ</a><a href="#" data-open-chat><svg class="ic"><use href="#i-mail"/></svg>Chat with us</a><a href="#book"><svg class="ic"><use href="#i-cal"/></svg>Reserve</a><a href="tel:+923138016777"><svg class="ic"><use href="#i-phone"/></svg>+92 313 8016777</a></div>
+
+<!-- ============ ABOUT (SEO) ============ -->
+<style>
+#about{padding:clamp(120px,12vw,170px) 0 clamp(70px,8vw,110px)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.ab h2{font-size:clamp(40px,4.8vw,76px);margin:14px 0 22px}
+.ab h2 em{color:#9C7A3C;font-weight:400}
+.ab .txt p{color:var(--ink2);font-size:16px;margin-bottom:14px;max-width:58ch}
+.ab .txt p strong{color:var(--ink);font-weight:500}
+.ab .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px;max-width:520px}
+.ab .stats div{padding:16px;border-radius:18px;text-align:center}
+.ab .stats b{display:block;font:500 34px/1 "Cormorant Garamond",serif;color:#9C7A3C}
+.ab .stats span{font:500 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc a{position:relative;border-radius:22px;padding:22px 20px 20px;display:grid;gap:8px;align-content:start;min-height:200px;transition:transform .5s var(--ease),box-shadow .5s}
+.svc a:hover{transform:translateY(-4px)}
+.svc i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold2)}
+.svc i .ic{width:20px;height:20px}
+.svc h3{font-size:25px;margin-top:6px}
+.svc p{font-size:13.5px;color:var(--ink2);line-height:1.55}
+.svc small{margin-top:auto;font:500 11px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:#9C7A3C}
+.kw{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kw b{font:500 11px Montserrat;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.kw span{padding:7px 13px;border-radius:999px;border:1px solid rgba(201,163,91,.55);font:500 12px Montserrat;color:var(--ink2);background:rgba(255,255,255,.5)}
+@media(max-width:980px){.ab{grid-template-columns:1fr}}
+@media(max-width:520px){.svc{grid-template-columns:1fr}.svc a{min-height:0}}
+</style>
+<section id="about" aria-labelledby="aboutT">
+  <div class="wrap">
+    <div class="ab">
+      <div class="txt">
+        <span class="kick up">About Hayat Grand</span>
+        <h2 id="aboutT" class="up">Luxury guest house &amp; <em>family rooms in Islamabad</em></h2>
+        <p class="up"><strong>Hayat Grand Luxury Guest House</strong> is a boutique <strong>guest house in Islamabad</strong>, located in F-7/2, one of the city’s most central sectors. We offer affordable luxury for families, business travellers and wedding guests, with a reception that is open 24 hours a day.</p>
+        <p class="up">Choose from five room types, including spacious <strong>family rooms in Islamabad</strong> for up to 4 guests and interconnected rooms for groups of up to 6. Every stay includes breakfast, free Wi-Fi, heating and air-conditioning, and 24-hour room service with seven cuisines.</p>
+        <p class="up">Beyond the rooms, Hayat Grand is a complete venue: a <strong>marriage hall in Islamabad</strong> for weddings and family functions, a catered <strong>conference room in Islamabad</strong> for 35 to 45 guests, and <strong>rent a car in Islamabad</strong> with drivers for city trips, airport transfers and tours to Murree.</p>
+        <div class="stats up"><div class="glass"><b>5</b><span>Room types</span></div><div class="glass"><b>24/7</b><span>Reception</span></div><div class="glass"><b>7</b><span>Cuisines</span></div></div>
+      </div>
+      <div>
+        <div class="svc">
+          <a class="glass up" href="#rates"><i><svg class="ic"><use href="#i-user"/></svg></i><h3>Family rooms in Islamabad</h3><p>Family Room for up to 4 guests and Interconnected rooms for up to 6, with breakfast included.</p><small>From PKR 14,000 / night</small></a>
+          <a class="glass up" style="--d:.06s" href="#book"><i><svg class="ic"><use href="#i-gem"/></svg></i><h3>Marriage hall &amp; events</h3><p>A venue for weddings, mehndi, valima and family functions, with rooms for your guests under the same roof.</p><small>Ask for packages</small></a>
+          <a class="glass up" style="--d:.12s" href="#book"><i><svg class="ic"><use href="#i-car"/></svg></i><h3>Rent a car in Islamabad</h3><p>Cars with drivers for city trips, airport pick-up and drop-off, and day tours to Murree.</p><small>On request</small></a>
+          <a class="glass up" style="--d:.18s" href="#book"><i><svg class="ic"><use href="#i-bell"/></svg></i><h3>Conference room</h3><p>A catered conference room in Islamabad for 35 to 45 guests: meetings, trainings and seminars.</p><small>35–45 guests</small></a>
+        </div>
+        <div class="kw up"><b>Popular searches</b><span>Guest house in Islamabad</span><span>Family rooms in Islamabad</span><span>Guest house in F-7</span><span>Marriage hall in Islamabad</span><span>Rent a car Islamabad</span><span>Conference room Islamabad</span><span>Hotel near Blue Area</span><span>Murree tours</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ ROOMS COVERFLOW ============ -->
 <style>
@@ -498,6 +550,30 @@ em{font-style:italic}
   </div>
 </section>
 
+<!-- ============ FROM THE BLOG ============ -->
+<style>
+#journal{padding:0 0 clamp(80px,9vw,120px)}
+.jh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.jh h2{font-size:clamp(40px,4.6vw,72px)}.jh h2 em{color:#9C7A3C;font-weight:400}
+.jg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jg a{display:grid;gap:8px;align-content:start;padding:24px;border-radius:22px;min-height:200px;transition:transform .5s var(--ease)}
+.jg a:hover{transform:translateY(-4px)}
+.jg b{font:500 25px/1.15 "Cormorant Garamond",serif}
+.jg p{font-size:13.5px;color:var(--ink2)}
+.jg span.more{margin-top:auto;font:500 12px Montserrat;color:#9C7A3C}
+@media(max-width:900px){.jg{grid-template-columns:1fr}.jg a{min-height:0}}
+</style>
+<section id="journal" aria-labelledby="jT">
+  <div class="wrap">
+    <div class="jh"><div><span class="kick up">From the blog</span><h2 id="jT" class="up" style="margin-top:12px">Guides for your <em>Islamabad stay</em></h2></div><a class="btn dark up" href="blog/">All articles<span class="ar"><svg class="ic"><use href="#i-arrow"/></svg></span></a></div>
+    <div class="jg">
+      <a class="glass up" href="blog/family-guest-house-islamabad/"><span class="kick">Family stays</span><b>Family Guest House in Islamabad: How to Choose the Right Family Room</b><p>Beds, breakfast, location and the small things that matter with children.</p><span class="more">Read article →</span></a>
+      <a class="glass up" style="--d:.06s" href="blog/marriage-hall-islamabad/"><span class="kick">Weddings &amp; events</span><b>Marriage Hall in Islamabad: Planning a Wedding with Rooms for Your Guests</b><p>Mehndi, nikah and valima, with relatives staying under the same roof.</p><span class="more">Read article →</span></a>
+      <a class="glass up" style="--d:.12s" href="blog/rent-a-car-islamabad/"><span class="kick">Travel</span><b>Rent a Car in Islamabad: Airport Transfers, City Trips and Murree Tours</b><p>Cars with drivers for the airport, sightseeing and day trips.</p><span class="more">Read article →</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ BOOK + CONTACT ============ -->
 <style>
 #book{margin:12px;border-radius:var(--r);overflow:hidden;position:relative;isolation:isolate;color:var(--cream);background:var(--night)}
@@ -579,7 +655,7 @@ em{font-style:italic}
     </div>
   </div>
 </section>
-<footer class="wrap foot"><span>© 2026 Hayat Grand Luxury Guest House, Islamabad</span><span><a href="hall/">Gallery-hall design</a> · <a href="concepts/">Other concepts</a></span></footer>
+<footer class="wrap foot"><span>© 2026 Hayat Grand Luxury Guest House, F-7/2 Islamabad</span><span><a href="#about">About</a> · <a href="blog/">Blog</a> · <a href="#faq">FAQ</a> · <a href="#location">Location</a></span></footer>
 
 <!-- ============ FLOATING ACTIONS + CHAT ASSISTANT ============ -->
 <style>
@@ -688,7 +764,7 @@ em{font-style:italic}
 <script src="assets/js/ScrollTrigger.min.js"></script>
 <script src="assets/js/lenis.min.js"></script>
 <script src="assets/js/hg.js?v=5"></script>
-<script src="assets/js/concierge.js?v=3" defer></script>
+<script src="assets/js/concierge.js?v=5" defer></script>
 <script>
 {
   const {ROOMS, PHOTOS, fmt, esc, dates, booking} = HG;
@@ -716,8 +792,8 @@ em{font-style:italic}
   const lock = on => { on ? lenis?.stop() : lenis?.start(); document.documentElement.style.overflow = on ? 'hidden' : ''; };
   const spy = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const id = '#' + e.target.id;
     $$('.rail a').forEach((a, i) => a.classList.toggle('on', a.getAttribute('href') === id && !(id === '#book' && i !== 5) || (id === '#location' && i !== 4)));
-    $$('.tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === id || (id === '#why' && a.getAttribute('href') === '#rates') || (id === '#gallery' && a.getAttribute('href') === '#amenities'))); }), {rootMargin: '-45% 0px -50% 0px'});
-  ['home', 'rooms', 'rates', 'why', 'amenities', 'gallery', 'location', 'faq', 'book'].forEach(id => spy.observe(document.getElementById(id)));
+    $$('.tabs a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === id || ((id === '#why' || id === '#rooms') && a.getAttribute('href') === '#rates') || (id === '#gallery' && a.getAttribute('href') === '#amenities'))); }), {rootMargin: '-45% 0px -50% 0px'});
+  ['home', 'about', 'rooms', 'rates', 'why', 'amenities', 'gallery', 'location', 'faq', 'book'].forEach(id => spy.observe(document.getElementById(id)));
 
   // ---------- reveal ----------
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
@@ -831,6 +907,8 @@ em{font-style:italic}
     ['Can I arrive late at night?', 'Yes. Our reception is open 24 hours, so you can check in at any time of day or night.'],
     ['How do I book a room?', 'Send your dates on WhatsApp or call +92 313 8016777, use the booking form on this page, or ask our chat assistant. Booking direct means no agent fees.'],
     ['Do you offer laundry, transport or a meeting room?', 'Yes: same-day laundry and dry cleaning (hand in before 10 a.m.), car hire with drivers and tours to Murree on request, and a conference room for 35 to 45 guests.'],
+    ['Do you have a marriage hall for weddings and events?', 'Yes. Hayat Grand has a marriage hall in Islamabad for weddings and family functions such as mehndi, nikah and valima, and your out-of-town guests can stay in our rooms under the same roof. Contact our team for availability and packages.'],
+    ['Do you offer rent a car in Islamabad?', 'Yes. We arrange cars with drivers on request for airport pick-up and drop-off, city trips and day tours to Murree.'],
     ['What food is available?', 'Our kitchen cooks seven cuisines (Pakistani, Continental, Italian, Turkish, Afghani, Thai and Chinese), and room service runs 24 hours.']
   ];
   $('#qa').innerHTML = FAQ.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}<i aria-hidden="true">+</i></summary><div class="ans">${esc(a)}</div></details>`).join('');
@@ -864,12 +942,12 @@ em{font-style:italic}
     gsap.registerPlugin(ScrollTrigger);
     const E = 'expo.out';
     setTimeout(() => $('#home').classList.remove('intro'), 3400);
-    gsap.from('.frame', {clipPath: 'inset(6% 6% 6% 6% round 40px)', duration: 1.8, ease: 'expo.inOut'});
-    gsap.from('.frame .media', {scale: 1.25, duration: 2.6, ease: E});
+    gsap.from('.frame', {clipPath: 'inset(6% 6% 6% 6% round 40px)', duration: 1.8, ease: 'expo.inOut', clearProps: 'clipPath'});
+    gsap.from('.frame .media video', {scale: 1.08, duration: 2.6, ease: E});
     gsap.from('.top > *, .rail', {y: -20, opacity: 0, duration: 1.2, ease: E, stagger: .06, delay: .9});
     gsap.from('.hl', {y: 40, opacity: 0, duration: 1.4, ease: E, stagger: .1, delay: 1});
     gsap.from('.dock > *', {y: 60, opacity: 0, duration: 1.4, ease: E, stagger: .1, delay: 1.25});
-    gsap.to('.frame .media', {yPercent: 10, ease: 'none', scrollTrigger: {trigger: '#home', start: 'top top', end: 'bottom top', scrub: true}});
+    gsap.to('.frame .media video', {yPercent: 6, ease: 'none', scrollTrigger: {trigger: '#home', start: 'top top', end: 'bottom top', scrub: true}});
     gsap.from('.am .d', {scale: 0, rotation: -45, duration: 1.1, ease: 'back.out(1.7)', stagger: .07, scrollTrigger: {trigger: '#arc', start: 'top 78%'}});
     gsap.from('.am b', {opacity: 0, y: 10, duration: .8, stagger: .07, delay: .3, scrollTrigger: {trigger: '#arc', start: 'top 78%'}});
     gsap.fromTo('#amenities .bg img', {scale: 1.15}, {scale: 1, ease: 'none', scrollTrigger: {trigger: '#amenities', start: 'top bottom', end: 'bottom top', scrub: true}});

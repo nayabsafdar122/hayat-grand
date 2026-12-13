@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /classic/
+Disallow: /hall/
+Disallow: /concepts/
+Disallow: /day/
+Disallow: /corridor/
+Disallow: /invitation/
+Disallow: /journal/
+
+Sitemap: https://hayat-grand.vercel.app/sitemap.xml
